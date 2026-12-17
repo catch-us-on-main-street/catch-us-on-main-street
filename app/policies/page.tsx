@@ -42,12 +42,12 @@ export default function PoliciesPage() {
             <h2 id={`${id}-heading`} className="font-display text-2xl tracking-wide text-balance sm:text-3xl">
               {title}
             </h2>
-            <span aria-hidden className="mt-6 mb-8 block h-px w-16 bg-goldenrod" />
+            <span aria-hidden className="mt-6 mb-8 block h-px w-16 bg-teal" />
             <div className="leading-7 font-light [overflow-wrap:anywhere] text-espresso/80 [&_*]:max-w-full [&_a]:text-teal [&_a]:underline [&_h1]:mt-6 [&_h1]:font-display [&_h1]:text-xl [&_h2]:mt-6 [&_h2]:font-display [&_h2]:text-xl [&_h3]:mt-5 [&_h3]:font-display [&_h3]:text-lg [&_li]:mt-1 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mt-4 [&_ul]:list-disc [&_ul]:pl-6">
               {code ? (
                 <TisPolicy code={code} />
               ) : (
-                <p>Our ad and affiliate disclosures will appear here shortly.</p>
+                <p>My ad and affiliate disclosures will appear here shortly.</p>
               )}
             </div>
           </section>
@@ -57,7 +57,7 @@ export default function PoliciesPage() {
           <h2 id="sot-heading" className="font-display text-2xl tracking-wide sm:text-3xl">
             Seller of Travel
           </h2>
-          <span aria-hidden className="mt-6 mb-8 block h-px w-16 bg-goldenrod" />
+          <span aria-hidden className="mt-6 mb-8 block h-px w-16 bg-teal" />
           {/* TODO: add the host agency's Seller of Travel registration numbers (e.g. California, Florida, Washington). */}
           <p className="leading-7 font-light text-espresso/80">
             Seller of Travel registration details will be listed here. For questions in the meantime,

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { clientHours, CONTACT_EMAIL, footerLinks, primaryNav, socials } from "./site-info";
 
 const iconLink =
-  "flex size-10 items-center justify-center border border-cream/25 text-cream/80 transition-colors hover:border-goldenrod hover:text-goldenrod";
+  "flex size-10 items-center justify-center border border-cream/25 text-cream/80 transition-colors hover:border-cream hover:text-cream";
 
 export function SiteFooter({ hasLogo }: { hasLogo: boolean }) {
   return (
@@ -11,13 +11,13 @@ export function SiteFooter({ hasLogo }: { hasLogo: boolean }) {
       <div className="mx-auto grid max-w-7xl gap-14 px-6 py-20 sm:px-10 md:grid-cols-[1.2fr_1fr_1fr]">
         <div className="flex flex-col items-center gap-6 text-center md:items-start md:text-left">
           {hasLogo ? (
-            // The crest's own teal disappears on espresso, so render it in cream here.
+            // Jennifer's cream logo (2.png): teal would disappear on espresso.
             <Image
-              src="/logo.png"
+              src="/logo-cream-square.png"
               alt="Catch Us on Main Street Travel Co."
               width={180}
               height={180}
-              className="size-28 scale-[1.66] object-contain brightness-0 invert"
+              className="size-28 scale-[1.66] object-contain"
             />
           ) : (
             <p className="font-display text-xl tracking-wide">
@@ -50,13 +50,13 @@ export function SiteFooter({ hasLogo }: { hasLogo: boolean }) {
           </h2>
           <ul className="mt-6 grid gap-3 font-display text-lg">
             <li>
-              <Link href="/" className="transition-colors hover:text-goldenrod">
+              <Link href="/" className="transition-opacity hover:opacity-70">
                 Home
               </Link>
             </li>
             {[...primaryNav, ...footerLinks].map(({ href, label }) => (
               <li key={href}>
-                <Link href={href} className="transition-colors hover:text-goldenrod">
+                <Link href={href} className="transition-opacity hover:opacity-70">
                   {label}
                 </Link>
               </li>
@@ -82,7 +82,7 @@ export function SiteFooter({ hasLogo }: { hasLogo: boolean }) {
           </dl>
           <Link
             href="/start-here"
-            className="mt-8 inline-block bg-teal px-8 py-3 text-xs font-light tracking-widest text-white uppercase transition-colors hover:bg-goldenrod"
+            className="mt-8 inline-block bg-teal px-8 py-3 text-xs font-light tracking-widest text-cream uppercase transition-colors hover:bg-cream hover:text-teal"
           >
             Start Planning
           </Link>
@@ -92,7 +92,7 @@ export function SiteFooter({ hasLogo }: { hasLogo: boolean }) {
         <blockquote className="font-display text-lg leading-8 text-cream/85 italic">
           &ldquo;The heart of man plans his way, but the Lord establishes his steps.&rdquo;
         </blockquote>
-        <figcaption className="mt-3 text-[11px] font-light tracking-luxe text-goldenrod uppercase">
+        <figcaption className="mt-3 text-[11px] font-light tracking-luxe text-cream/60 uppercase">
           Proverbs 16:9
         </figcaption>
       </figure>

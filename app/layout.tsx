@@ -22,8 +22,9 @@ const hasLogo = existsSync(path.join(process.cwd(), "public", "logo.png"));
 
 export const metadata: Metadata = {
   title: {
-    default: "Catch Us on Main Street | Elevated Family Travel",
-    template: "%s | Catch Us on Main Street",
+    // Jennifer's rule: the full name, with "Travel Co.", in every page title.
+    default: "Catch Us on Main Street Travel Co. | Elevated Family Travel",
+    template: "%s | Catch Us on Main Street Travel Co.",
   },
   description: "Elevated family travel, thoughtfully designed.",
 };

@@ -7,7 +7,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node --test tests/content.test.mjs",
+    "test:build": "node --test tests/build-output.test.mjs",
+    "check": "npm run lint && npm test && npm run build && npm run test:build",
+    "check:form": "node scripts/check-inquiry-form.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.62.0",

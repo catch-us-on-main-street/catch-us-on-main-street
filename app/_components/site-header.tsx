@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 
 const navLinks = [
   { href: "/", label: "Home" },
-  { href: "/how-we-work", label: "Our Process" },
+  { href: "/how-we-work", label: "The Process" },
   { href: "/services", label: "Services" },
   { href: "/about", label: "About" },
   { href: "/resources", label: "Resources" },
@@ -44,10 +44,11 @@ export function SiteHeader({ hasLogo }: { hasLogo: boolean }) {
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-5 px-6 py-5 sm:px-10">
         <Link href="/" className="font-display text-lg tracking-[0.15em]">
           {hasLogo && !logoFailed ? (
-            // Over the homepage photo the crest is white. logo-white.png is cropped tight to the crest;
-            // logo.png is a square canvas with the crest filling only ~58% of it, so it scales up to match.
+            // Jennifer's logo files: teal (3.png, as logo.png) on cream, and cream (2.png) over the homepage
+            // photo. logo-cream.png is cropped tight to the crest; logo.png is a square canvas with the
+            // crest filling only ~58% of it, so it scales up to match.
             <Image
-              src={overHero ? "/logo-white.png" : "/logo.png"}
+              src={overHero ? "/logo-cream.png" : "/logo.png"}
               alt="Catch Us on Main Street Travel Co."
               width={180}
               height={180}
@@ -75,7 +76,7 @@ export function SiteHeader({ hasLogo }: { hasLogo: boolean }) {
                 <Link
                   href={href}
                   aria-current={pathname === href ? "page" : undefined}
-                  className="opacity-85 transition-opacity duration-300 hover:opacity-100 aria-[current=page]:opacity-100 aria-[current=page]:underline aria-[current=page]:decoration-goldenrod aria-[current=page]:underline-offset-8"
+                  className="opacity-85 transition-opacity duration-300 hover:opacity-100 aria-[current=page]:opacity-100 aria-[current=page]:underline aria-[current=page]:decoration-current aria-[current=page]:underline-offset-8"
                 >
                   {label}
                 </Link>
@@ -85,7 +86,7 @@ export function SiteHeader({ hasLogo }: { hasLogo: boolean }) {
               <Link
                 href="/start-here"
                 aria-current={pathname === "/start-here" ? "page" : undefined}
-                className={`border px-4 py-2.5 transition-colors duration-300 hover:border-goldenrod hover:bg-goldenrod hover:text-cream ${
+                className={`border px-4 py-2.5 transition-colors duration-300 hover:border-teal hover:bg-teal hover:text-cream ${
                   overHero ? "border-cream/60" : "border-espresso/30"
                 }`}
               >
@@ -136,18 +137,18 @@ export function SiteHeader({ hasLogo }: { hasLogo: boolean }) {
                     href={href}
                     onClick={() => setMenuOpen(false)}
                     aria-current={pathname === href ? "page" : undefined}
-                    className="aria-[current=page]:italic aria-[current=page]:text-goldenrod"
+                    className="aria-[current=page]:italic aria-[current=page]:underline aria-[current=page]:decoration-cream/50 aria-[current=page]:underline-offset-8"
                   >
                     {label}
                   </Link>
                 </li>
               ))}
             </ul>
-            <span aria-hidden className="my-12 block h-px w-16 bg-goldenrod" />
+            <span aria-hidden className="my-12 block h-px w-16 bg-cream/50" />
             <Link
               href="/start-here"
               onClick={() => setMenuOpen(false)}
-              className="bg-teal px-8 py-4 text-xs font-light tracking-widest text-white uppercase"
+              className="bg-teal px-8 py-4 text-xs font-light tracking-widest text-cream uppercase"
             >
               Start Your Trip Inquiry
             </Link>

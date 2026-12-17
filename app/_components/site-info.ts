@@ -1,13 +1,34 @@
 // Shared business details, so the footer, homepage and Start Here page never drift apart.
+// Prices live in pricing.ts.
+import { prices, usd } from "./pricing";
 
-// The Travefy link returns 404, so trip inquiries now come through the on-site form at /start-here.
-// Kept for reference until the working Travefy form link is confirmed.
+// ---------------------------------------------------------------------------------------------
+// Trip inquiry form
+//
+// Clients use Jennifer's Travefy form today, at the address below on catchusonmainstreet.com.
+// Moving inquiries to the on-site form (/start-here, posted to Netlify Forms) is still to be agreed
+// with her, so the site sends people to Travefy until then. See docs/inquiry-form-migration.md.
+//
+//   "travefy": Start Here links to the Travefy form. This is the default.
+//   "onsite":  Start Here shows the on-site form. Turn on for a single preview by setting the
+//              Netlify environment variable NEXT_PUBLIC_INQUIRY_FORM_MODE=onsite for the
+//              Deploy Previews context, or locally with `NEXT_PUBLIC_INQUIRY_FORM_MODE=onsite npm run dev`.
+// ---------------------------------------------------------------------------------------------
+export type InquiryFormMode = "travefy" | "onsite";
+export const INQUIRY_FORM_MODE: InquiryFormMode =
+  process.env.NEXT_PUBLIC_INQUIRY_FORM_MODE === "onsite" ? "onsite" : "travefy";
+
+// Jennifer's Travefy Trip Inquiry Form. Returned 200 on December 17, 2026.
 export const INQUIRY_FORM_URL =
   "https://catchusonmainstreet.com/f/6ws9rqwaqzuqra2uwxzcwqwfye4vpkzy4q";
 
+// Her Discovery Call booking link. Shown only on the on-site form's thank-you screen, after someone
+// submits, never anywhere else on the site. Leave empty until she sends it.
+export const DISCOVERY_CALL_URL = "";
+
 export const clientHours = [
-  { label: "Client Hours", days: "Monday – Thursday", time: "9:30 AM – 2:30 PM CT" },
-  { label: "Evening Calls", days: "Tuesday & Thursday", time: "7:00 – 8:00 PM CT" },
+  { label: "Client Hours", days: "Monday to Thursday", time: "9:30 AM to 2:30 PM CT" },
+  { label: "Evening Calls", days: "Tuesday and Thursday", time: "7:00 to 8:00 PM CT" },
 ];
 
 export const planningSteps = [
@@ -17,7 +38,7 @@ export const planningSteps = [
   },
   {
     title: "Discovery Call",
-    body: "We connect by phone to talk through your family's needs, priorities, and the right planning tier.",
+    body: "A complimentary 15-minute call to talk through your family's needs and priorities, and the service that fits.",
   },
   {
     title: "Thoughtful Planning",
@@ -41,51 +62,108 @@ export const socials = {
   substack: "",
 };
 
-// Order matters: The Stay, The Concierge Journey, then The Itinerary.
-// Each `slug` is the folder of its detail page under app/services.
-export const tiers = [
-  {
-    slug: "the-stay",
-    name: "The Stay",
-    fee: "$200",
-    feeNote: "",
-    profile:
-      "You have the vision and the big picture. You still want to be treated like family, not a booking number, with Catch Us on Main Street perks when they're available.",
-    includes: [
-      "Your hotel, resort, or ship, with room or cabin options compared",
-      "Booking, plus any promotions and perks available to you",
-      "Payment tracking, and someone in your corner if anything changes",
-    ],
-    goodToKnow: "Dining, activities, and day-by-day planning are not included.",
-  },
-  {
+// ---------------------------------------------------------------------------------------------
+// Services, word for word from Jennifer's December 16, 2026 update. The Services page and the three
+// service pages both read from here.
+// ---------------------------------------------------------------------------------------------
+export const services = {
+  concierge: {
     slug: "the-concierge-journey",
     name: "The Concierge Journey",
-    fee: "From $650",
-    feeNote: "Final fee set after your discovery call",
-    profile: "Every detail custom designed to your family's profile, from first idea to welcome home.",
+    label: "Signature service",
+    fee: `Starting at ${usd(prices.concierge)}`,
+    summary:
+      "Every detail designed and secured, from first idea to welcome home. For the trip you would rather enjoy than plan.",
+    bestFor:
+      "milestone celebrations, multigenerational trips, international and multi-stop journeys, and Disney trips with must-have experiences",
     includes: [
-      "Curated destination and stay options to choose from",
-      "Booking of your stay, flights, transfers, dining, and excursions",
+      "A 45-minute Planning Kickoff Call on your dates, priorities and must-dos",
+      "Three curated destination and stay options",
+      "Booking of your stay, flights and transfers",
       "Hard-to-get experiences secured the moment booking opens",
       "A day-by-day itinerary built around your group",
-      "A pre-departure call, and support while you travel",
+      "Two rounds of changes and a pre-departure call",
+      "Text support while you travel, 8 AM to 8 PM local, plus emergencies",
     ],
-    goodToKnow: "The final fee is set after your discovery call, based on the size and shape of your trip.",
   },
-  {
+  stay: {
+    slug: "the-stay",
+    name: "The Stay",
+    fee: `Complimentary or ${usd(prices.stayWithHelp)}`,
+    summary:
+      "You choose the ship, sailing or resort. I book it, add every perk I can, and stay in your corner until you're home.",
+    options: [
+      {
+        fee: "Complimentary",
+        title: "You know exactly what you want.",
+        body: `Cruise, all-inclusive and resort vacations of ${usd(prices.stayComplimentaryFrom)} or more, including Disney Cruise Line®, Aulani and Adventures by Disney®.`,
+      },
+      {
+        fee: usd(prices.stayWithHelp),
+        title: "With selection help.",
+        body: "You know the kind of trip. I compare up to three options side by side, recommend one, and book your pick.",
+      },
+      {
+        fee: usd(prices.stayThemePark),
+        title: "Disney and theme park vacations.",
+        body: "Walt Disney World® Resort, Disneyland® Resort and Universal. Your hotel and park tickets, booked and tracked through final payment.",
+      },
+    ],
+    includes: [
+      "VIP perks at partner hotels, subject to availability",
+      "Payment and deadline tracking",
+      "Advocacy if anything changes before you go",
+    ],
+    notIncluded:
+      "dining, Lightning Lane or a day-by-day plan. Add The Itinerary, or choose The Concierge Journey.",
+  },
+  itinerary: {
     slug: "the-itinerary",
     name: "The Itinerary",
-    fee: "$350",
-    feeNote: "For 5 days · $25 each additional day",
-    profile:
-      "Your trip is booked, and now you're wondering what to do each day and how to really enjoy it. That's where I come in.",
+    label: "Add to any Stay",
+    fee: usd(prices.itinerary),
+    summary: "Your trip is booked. Now let's make it unforgettable.",
     includes: [
-      "A planning call about your group, your pace, and your must-dos",
+      "A 30-minute planning call on your group, pace and must-dos",
       "A day-by-day plan in your digital trip app",
-      "Dining and activity picks, with a game plan for booking day",
+      "A booking-day game plan: what opens when, what to book first, and your backups",
+      "Planning around food allergies, medical needs and nap schedules",
+      "One round of changes",
     ],
-    goodToKnow: "You keep your own bookings. Order at least three weeks before travel, or 75 days for Disney and theme parks.",
+    note: "You make the reservations, with my plan in hand. One destination, up to 5 days. Order at least 3 weeks before travel, or 75 days for Disney and theme parks.",
+  },
+  groups: {
+    name: "Group Trips and Family Reunions",
+    label: "Custom proposal",
+    summary:
+      "Cruises, all-inclusive resorts and guided tours for reunions, milestone celebrations and friends traveling together. Rooming, payment plans and family communication, handled.",
+  },
+};
+
+// The three services with their own page, in the order the Services page shows them.
+export const servicePages = [services.concierge, services.stay, services.itinerary];
+export type ServiceSlug = (typeof servicePages)[number]["slug"];
+
+// Choices for "How much of the work would you like me to carry?" on the inquiry form.
+// Jennifer's Travefy form should offer these same choices (see docs/inquiry-form-migration.md).
+export const serviceChoices = [
+  services.concierge.name,
+  services.stay.name,
+  `${services.stay.name} plus ${services.itinerary.name}`,
+  "A group trip or family reunion",
+  "Not sure yet",
+];
+
+export const planningFeeFacts = [
+  { term: "Why a fee?", body: "It covers the research, design and expertise that go into your trip." },
+  { term: "When:", body: "paid before planning begins, separate from your trip cost, and non-refundable." },
+  {
+    term: "What moves it:",
+    body: "extra households, extra hotel stops, custom international itineraries and short-notice planning.",
+  },
+  {
+    term: "Typical range:",
+    body: `most Concierge Journeys land between ${usd(prices.concierge)} and ${usd(prices.conciergeTypicalHigh)}.`,
   },
 ];
 
@@ -118,7 +196,7 @@ export const reviews = [
 ];
 
 export const primaryNav = [
-  { href: "/how-we-work", label: "Our Process" },
+  { href: "/how-we-work", label: "The Process" },
   { href: "/services", label: "Services" },
   { href: "/about", label: "About" },
   { href: "/resources", label: "Resources" },

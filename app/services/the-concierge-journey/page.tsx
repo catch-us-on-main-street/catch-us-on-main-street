@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { ServiceDetail } from "../../_components/service-detail";
+import { services } from "../../_components/site-info";
 import familyHug from "../../../public/family-hug.jpg";
 
 export const metadata: Metadata = {
-  title: "The Concierge Journey",
-  description:
-    "Every detail custom designed to your family's profile, from first idea to welcome home.",
+  title: services.concierge.name,
+  description: `${services.concierge.summary} ${services.concierge.fee}.`,
 };
 
 export default function ConciergeJourneyPage() {

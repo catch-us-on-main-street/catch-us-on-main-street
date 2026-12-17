@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageBanner } from "../_components/page-banner";
 import { PageIntro } from "../_components/page-intro";
+import { prices, usd } from "../_components/pricing";
 import { INQUIRY_HREF } from "../_components/site-info";
 import sunsetPool from "../../public/sunset-pool.jpg";
 
@@ -28,11 +29,11 @@ const groups = [
       },
       {
         q: "I like doing my own research. Is an advisor still worth it?",
-        a: "Yes. Bring every idea you've saved. I'll fill in what the internet leaves out, compare options with you, and secure the perks. If you've already booked, The Itinerary turns your research into a day-by-day plan.",
+        a: "Yes. Bring every idea you've saved. I'll fill in what the internet leaves out, compare options with you, and secure the perks.",
       },
       {
         q: "What happens after I send an inquiry?",
-        a: "I reply within one business day to set up a complimentary 15-minute Discovery Call. We talk through your vision and travelers, and confirm the service and planning fee that fit.",
+        a: "I reply within one business day to set up a complimentary 15-minute Discovery Call. I learn about your vision and your travelers, and recommend the service that fits.",
       },
     ],
   },
@@ -41,19 +42,19 @@ const groups = [
     faqs: [
       {
         q: "Why is there a planning fee?",
-        a: "Commission alone doesn't cover the research and hours behind a well-planned trip. The Stay is $200, The Itinerary is $350 for 5 days plus $25 each additional day, and The Concierge Journey starts at $650, with the final fee set after your discovery call. The fee is paid before planning begins, is separate from your trip cost, and is non-refundable.",
+        a: `It covers the research, design and expertise that go into your trip. The Concierge Journey starts at ${usd(prices.concierge)}, and most land between ${usd(prices.concierge)} and ${usd(prices.conciergeTypicalHigh)}. The Stay is complimentary for cruise, all-inclusive and resort vacations of ${usd(prices.stayComplimentaryFrom)} or more, and ${usd(prices.stayWithHelp)} with selection help or for Disney and theme park vacations. The Itinerary is ${usd(prices.itinerary)}, added to any Stay. The fee is paid before planning begins, is separate from your trip cost, and is non-refundable.`,
       },
       {
         q: "Will I pay more by booking through you?",
-        a: "No. Your trip itself costs the same as booking direct. Commission comes from the hotel, cruise line, or resort at no added cost to you, and your planning fee covers my time, with perks and someone in your corner along the way.",
+        a: "No. Your trip itself costs the same as booking direct. Your planning fee covers my time, and you get perks and someone in your corner along the way.",
       },
       {
         q: "I already booked my trip. Can you still help?",
-        a: "Yes. The Itinerary builds your day-by-day plan around the trip you've already booked. Within a limited window, and if it wasn't booked using points, I can sometimes step in as your advisor of record on hotel and cruise bookings at no cost to you. Send me your confirmation and I'll check.",
+        a: "Send me your confirmation. Within a limited window, I can often step in as your advisor on hotel and cruise bookings, at no cost to you.",
       },
       {
         q: "Do you help with travel insurance?",
-        a: "Yes. We talk through it before you book, and your travel insurance decision is documented in writing.",
+        a: "Yes. I walk you through it before you book, and your travel insurance decision is documented in writing.",
       },
     ],
   },
@@ -106,7 +107,7 @@ export default function FaqPage() {
                     {q}
                     <span
                       aria-hidden
-                      className="shrink-0 text-2xl leading-none font-light text-goldenrod transition-transform duration-300 group-open:rotate-45"
+                      className="shrink-0 text-2xl leading-none font-light text-teal transition-transform duration-300 group-open:rotate-45"
                     >
                       +
                     </span>
@@ -122,13 +123,13 @@ export default function FaqPage() {
       <div className="mt-20 flex flex-col items-center justify-center gap-4 px-6 sm:flex-row">
         <Link
           href={INQUIRY_HREF}
-          className="w-60 bg-teal px-8 py-4 text-center text-xs font-light tracking-luxe text-cream uppercase transition-colors hover:bg-goldenrod"
+          className="w-60 bg-teal px-8 py-4 text-center text-xs font-light tracking-luxe text-cream uppercase transition-colors hover:bg-espresso"
         >
           Start Your Trip
         </Link>
         <Link
           href="/resources"
-          className="w-60 border border-espresso/30 px-8 py-4 text-center text-xs font-light tracking-luxe uppercase transition-colors hover:border-goldenrod hover:bg-goldenrod hover:text-cream"
+          className="w-60 border border-espresso/30 px-8 py-4 text-center text-xs font-light tracking-luxe uppercase transition-colors hover:border-teal hover:bg-teal hover:text-cream"
         >
           Free Resources
         </Link>
