@@ -7,7 +7,6 @@ const config = {
         teal: "#0F4C5C",
         espresso: "#261E1B",
         cream: "#F5F2EF",
-        goldenrod: "#B8860B",
       },
       fontFamily: {
         display: ["var(--font-playfair)", "Georgia", "serif"],

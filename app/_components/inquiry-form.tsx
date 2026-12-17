@@ -2,7 +2,8 @@
 
 import { useState, type FormEvent } from "react";
 import { fieldClass, labelClass, submitNetlifyForm } from "./netlify-form";
-import { GUIDE_PDF, tiers } from "./site-info";
+import { tripBudgets } from "./pricing";
+import { DISCOVERY_CALL_URL, GUIDE_PDF, serviceChoices } from "./site-info";
 
 const tripTypes = [
   "Family vacation",
@@ -15,10 +16,9 @@ const tripTypes = [
   "International journey",
 ];
 
-const budgets = ["Under $5,000", "$5,000 – $10,000", "$10,000 – $20,000", "$20,000 +", "Not sure yet"];
-
-// Trip inquiry, posted to Netlify Forms. Netlify emails each submission to the inbox once a
-// notification is set under Forms in Netlify.
+// On-site trip inquiry, posted to Netlify Forms. Netlify emails each submission to the inbox once a
+// notification is set under Forms in Netlify. Only shown when INQUIRY_FORM_MODE is "onsite"; until the
+// migration is agreed, clients use Jennifer's Travefy form (see docs/inquiry-form-migration.md).
 export function InquiryForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
 
@@ -32,18 +32,42 @@ export function InquiryForm() {
     return (
       <div role="status" className="py-6 text-center">
         <p className="font-display text-3xl text-espresso italic">Thank you. Your trip is in good hands.</p>
-        <span aria-hidden className="mx-auto my-8 block h-px w-16 bg-goldenrod" />
-        <p className="mx-auto max-w-lg leading-8 font-light text-espresso/80">
-          I reply within one business day to set up your complimentary 15-minute Discovery Call. While you
-          wait, here is how we&apos;ll work together.
-        </p>
-        <a
-          href={GUIDE_PDF}
-          download
-          className="mt-8 inline-block bg-teal px-8 py-3.5 text-xs font-light tracking-widest text-white uppercase transition-colors hover:bg-goldenrod"
-        >
-          Download the Guide
-        </a>
+        <span aria-hidden className="mx-auto my-8 block h-px w-16 bg-teal" />
+        {/* The Discovery Call link appears here, after someone submits, and nowhere else on the site. */}
+        {DISCOVERY_CALL_URL ? (
+          <p className="mx-auto max-w-lg leading-8 font-light text-espresso/80">
+            Choose a time for your complimentary 15-minute Discovery Call, and I&apos;ll come prepared
+            with your answers in hand.
+          </p>
+        ) : (
+          <p className="mx-auto max-w-lg leading-8 font-light text-espresso/80">
+            I reply within one business day to set up your complimentary 15-minute Discovery Call. While
+            you wait, here is how we&apos;ll work together.
+          </p>
+        )}
+        <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          {DISCOVERY_CALL_URL && (
+            <a
+              href={DISCOVERY_CALL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-teal px-8 py-3.5 text-xs font-light tracking-widest text-cream uppercase transition-colors hover:bg-espresso"
+            >
+              Book Your Discovery Call
+            </a>
+          )}
+          <a
+            href={GUIDE_PDF}
+            download
+            className={
+              DISCOVERY_CALL_URL
+                ? "border border-espresso/30 px-8 py-3.5 text-xs font-light tracking-widest text-espresso uppercase transition-colors hover:border-teal hover:bg-teal hover:text-cream"
+                : "bg-teal px-8 py-3.5 text-xs font-light tracking-widest text-cream uppercase transition-colors hover:bg-espresso"
+            }
+          >
+            Download the Guide
+          </a>
+        </div>
       </div>
     );
   }
@@ -87,9 +111,9 @@ export function InquiryForm() {
       </div>
 
       <fieldset className="sm:col-span-2">
-        <legend className={labelClass}>How much would you like me to carry?</legend>
-        <div className="grid gap-3 sm:grid-cols-4">
-          {[...tiers.map((t) => t.name), "Not sure yet"].map((name) => (
+        <legend className={labelClass}>How much of the work would you like me to carry?</legend>
+        <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
+          {serviceChoices.map((name) => (
             <label
               key={name}
               className="flex cursor-pointer items-center justify-center border border-espresso/20 bg-white/70 px-3 py-3 text-center text-sm font-light text-espresso transition-colors has-checked:border-teal has-checked:bg-teal has-checked:text-cream"
@@ -128,7 +152,7 @@ export function InquiryForm() {
           <option value="" disabled>
             Choose a range
           </option>
-          {budgets.map((b) => (
+          {tripBudgets.map((b) => (
             <option key={b}>{b}</option>
           ))}
         </select>
@@ -170,7 +194,7 @@ export function InquiryForm() {
       </div>
       <div className="sm:col-span-2">
         <label htmlFor="iq-heard" className={labelClass}>
-          How did you hear about us?
+          How did you hear about Catch Us on Main Street?
         </label>
         <input id="iq-heard" name="heard-from" className={fieldClass} />
       </div>
@@ -179,7 +203,7 @@ export function InquiryForm() {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="bg-teal px-12 py-4 text-xs font-light tracking-widest text-white uppercase transition-colors hover:bg-goldenrod focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-goldenrod disabled:opacity-60"
+          className="bg-teal px-12 py-4 text-xs font-light tracking-widest text-cream uppercase transition-colors hover:bg-espresso focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal disabled:opacity-60"
         >
           {status === "sending" ? "Sending…" : "Send My Trip Inquiry"}
         </button>

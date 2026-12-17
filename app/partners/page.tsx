@@ -22,7 +22,7 @@ export default function PartnersPage() {
       <div className="text-center">
         <Link
           href="/services"
-          className="inline-block border-b border-goldenrod/60 pb-1 text-xs font-light tracking-luxe uppercase transition-colors hover:border-goldenrod hover:text-teal"
+          className="inline-block border-b border-teal/40 pb-1 text-xs font-light tracking-luxe uppercase transition-colors hover:border-teal hover:text-teal"
         >
           Explore Services <span aria-hidden>→</span>
         </Link>

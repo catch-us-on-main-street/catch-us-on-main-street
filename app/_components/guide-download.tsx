@@ -24,13 +24,13 @@ export function GuideDownload() {
           <a
             href={GUIDE_PDF}
             download
-            className="bg-teal px-8 py-3.5 text-xs font-light tracking-widest text-white uppercase transition-colors hover:bg-goldenrod"
+            className="bg-teal px-8 py-3.5 text-xs font-light tracking-widest text-cream uppercase transition-colors hover:bg-espresso"
           >
             Download the Guide
           </a>
           <Link
             href={INQUIRY_HREF}
-            className="border border-espresso/30 px-8 py-3.5 text-xs font-light tracking-widest text-espresso uppercase transition-colors hover:border-goldenrod hover:bg-goldenrod hover:text-cream"
+            className="border border-espresso/30 px-8 py-3.5 text-xs font-light tracking-widest text-espresso uppercase transition-colors hover:border-teal hover:bg-teal hover:text-cream"
           >
             Start Your Trip
           </Link>
@@ -70,7 +70,7 @@ export function GuideDownload() {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="bg-teal px-8 py-3.5 text-xs font-light tracking-widest whitespace-nowrap text-white uppercase transition-colors hover:bg-goldenrod focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-goldenrod disabled:opacity-60"
+          className="bg-teal px-8 py-3.5 text-xs font-light tracking-widest whitespace-nowrap text-cream uppercase transition-colors hover:bg-espresso focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal disabled:opacity-60"
         >
           {status === "sending" ? "Sending…" : "Get the Guide"}
         </button>

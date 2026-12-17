@@ -2,7 +2,12 @@ import type { Metadata } from "next";
 import { PageBanner } from "../_components/page-banner";
 import { PageIntro } from "../_components/page-intro";
 import { InquiryForm } from "../_components/inquiry-form";
-import { clientHours, planningSteps } from "../_components/site-info";
+import {
+  clientHours,
+  INQUIRY_FORM_MODE,
+  INQUIRY_FORM_URL,
+  planningSteps,
+} from "../_components/site-info";
 import yachtCove from "../../public/yacht-cove.jpg";
 
 export const metadata: Metadata = {
@@ -23,10 +28,25 @@ export default function StartHerePage() {
         </p>
       </PageIntro>
 
+      {/* One switch in site-info.ts decides which form clients use. Travefy until the migration is agreed. */}
       <section id="inquiry" aria-label="Trip inquiry form" className="mx-auto mb-24 max-w-4xl scroll-mt-8 px-6">
-        <div className="border border-espresso/10 bg-white/60 px-6 py-12 sm:px-12">
-          <InquiryForm />
-        </div>
+        {INQUIRY_FORM_MODE === "onsite" ? (
+          <div className="border border-espresso/10 bg-white/60 px-6 py-12 sm:px-12">
+            <InquiryForm />
+          </div>
+        ) : (
+          <div className="border border-espresso/10 bg-white/60 px-6 py-12 text-center sm:px-12">
+            <p className="mx-auto max-w-xl leading-8 font-light text-espresso/80">
+              The Trip Inquiry Form opens in my planning portal.
+            </p>
+            <a
+              href={INQUIRY_FORM_URL}
+              className="mt-8 inline-block bg-teal px-10 py-4 text-xs font-light tracking-luxe text-cream uppercase transition-colors duration-300 hover:bg-espresso"
+            >
+              Start Your Trip Inquiry
+            </a>
+          </div>
+        )}
       </section>
 
       <ol className="mx-auto grid max-w-7xl gap-6 px-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -35,7 +55,7 @@ export default function StartHerePage() {
             key={title}
             className="reveal border border-espresso/15 bg-white/40 p-10 text-center"
           >
-            <p className="font-display text-4xl text-goldenrod italic">
+            <p className="font-display text-4xl text-teal italic">
               {String(i + 1).padStart(2, "0")}
             </p>
             <h2 className="mt-4 font-display text-xl tracking-wide">{title}</h2>

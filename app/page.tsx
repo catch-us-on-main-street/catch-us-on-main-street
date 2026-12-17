@@ -76,7 +76,7 @@ export default function Home() {
           <h1 className="font-display text-4xl leading-[1.2] font-normal tracking-wider text-balance sm:text-6xl lg:text-7xl">
             Journeys Worth Gathering For
           </h1>
-          <span aria-hidden className="my-10 block h-px w-16 bg-goldenrod" />
+          <span aria-hidden className="my-10 block h-px w-16 bg-cream/60" />
           <p className="max-w-xl text-base leading-8 font-light text-cream/90 sm:text-lg">
             Luxury trips designed around the people you&apos;re bringing, from
             first-time family vacations to unbelievable destinations that
@@ -85,13 +85,13 @@ export default function Home() {
           <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row">
             <Link
               href="/start-here"
-              className="rounded-none bg-[#0F4C5C] px-8 py-3.5 text-sm font-light tracking-widest text-white uppercase transition-colors hover:bg-[#0d3f4c] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-goldenrod"
+              className="rounded-none bg-teal px-8 py-3.5 text-sm font-light tracking-widest text-cream uppercase transition-colors hover:bg-espresso focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream"
             >
               Start Planning
             </Link>
             <Link
               href="/services"
-              className="border border-cream/60 px-8 py-3.5 text-sm font-light tracking-widest uppercase transition-colors hover:border-goldenrod hover:bg-goldenrod focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-goldenrod"
+              className="border border-cream/60 px-8 py-3.5 text-sm font-light tracking-widest uppercase transition-colors hover:border-cream hover:bg-cream hover:text-teal focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream"
             >
               Explore Services
             </Link>
@@ -114,7 +114,7 @@ export default function Home() {
       >
         <div className="reveal mx-auto max-w-3xl">
           <p className="text-[11px] font-light tracking-airy text-teal uppercase sm:text-xs">
-            Our Philosophy
+            My Philosophy
           </p>
           <h2
             id="philosophy-heading"
@@ -123,7 +123,7 @@ export default function Home() {
             Travel should bring your family closer,{" "}
             <span className="italic">not wear everyone out.</span>
           </h2>
-          <span aria-hidden className="mx-auto my-10 block h-px w-16 bg-goldenrod" />
+          <span aria-hidden className="mx-auto my-10 block h-px w-16 bg-teal" />
           <p className="mx-auto max-w-2xl text-base leading-8 font-light text-espresso/80 sm:text-lg">
             Every trip starts with a conversation about who is coming and how
             they like to travel: the toddler&apos;s nap, the grandparents&apos;
@@ -136,11 +136,11 @@ export default function Home() {
 
       <section
         aria-labelledby="experiences-heading"
-        className="bg-[#F5F2EF] px-6 py-24 md:px-12"
+        className="bg-cream px-6 py-24 md:px-12"
       >
         <div className="reveal mx-auto max-w-2xl text-center">
           <p className="text-[11px] font-light tracking-airy text-teal uppercase sm:text-xs">
-            Why Families Work With Us
+            Why Families Work With Me
           </p>
           <h2
             id="experiences-heading"
@@ -148,7 +148,7 @@ export default function Home() {
           >
             Curated Experiences, Tailored for You
           </h2>
-          <span aria-hidden className="mx-auto my-8 block h-px w-16 bg-goldenrod" />
+          <span aria-hidden className="mx-auto my-8 block h-px w-16 bg-teal" />
           <p className="text-base leading-8 font-light text-espresso/80 sm:text-lg">
             Less planning, more together. Every detail is handled, so no one
             comes home needing a vacation from the vacation.
@@ -181,7 +181,7 @@ export default function Home() {
                   {body}
                 </p>
                 <p className="mt-8 pb-4 text-xs leading-6 font-light tracking-luxe uppercase">
-                  <span className="text-balance underline decoration-goldenrod/60 underline-offset-[7px] transition-colors duration-300 group-hover:text-teal group-hover:decoration-goldenrod">
+                  <span className="text-balance underline decoration-teal/40 underline-offset-[7px] transition-colors duration-300 group-hover:text-teal group-hover:decoration-teal">
                     {cta}&nbsp;<span aria-hidden>→</span>
                   </span>
                 </p>
@@ -207,7 +207,7 @@ export default function Home() {
                 className="flex shrink-0 items-center gap-10 pr-10 font-display text-xl tracking-wider whitespace-nowrap italic sm:text-2xl"
               >
                 {phrase}
-                <span className="text-goldenrod not-italic">✦</span>
+                <span className="text-cream/60 not-italic">✦</span>
               </span>
             ))}
         </div>
@@ -216,7 +216,7 @@ export default function Home() {
       <section aria-labelledby="advisor-heading" className="bg-cream px-6 py-24 sm:py-32 md:px-12">
         <div className="mx-auto grid max-w-6xl items-center gap-16 md:grid-cols-2 md:gap-20">
           <div className="reveal relative mx-auto w-full max-w-md">
-            <div aria-hidden className="absolute inset-0 translate-x-4 translate-y-4 border border-goldenrod/60" />
+            <div aria-hidden className="absolute inset-0 translate-x-4 translate-y-4 border border-teal/40" />
             <div className="relative aspect-[4/5] overflow-hidden">
               <Image
                 src={advisorPortrait}
@@ -239,7 +239,7 @@ export default function Home() {
             >
               Hello, I&apos;m <span className="italic">Jennifer</span>
             </h2>
-            <span aria-hidden className="mx-auto mt-8 block h-px w-16 bg-goldenrod md:mx-0" />
+            <span aria-hidden className="mx-auto mt-8 block h-px w-16 bg-teal md:mx-0" />
             <div className="mt-8 grid gap-5 text-base leading-8 font-light text-espresso/80 sm:text-lg">
               <p>
                 After more than 15 years in corporate consulting, I brought the
@@ -256,7 +256,7 @@ export default function Home() {
             <ul className="mt-10 grid gap-3 border-y border-espresso/10 py-6 text-left text-sm font-light text-espresso/80 sm:grid-cols-3 sm:gap-6">
               {credentials.map((item) => (
                 <li key={item} className="flex gap-3 sm:flex-col sm:gap-2">
-                  <span aria-hidden className="text-goldenrod">
+                  <span aria-hidden className="text-teal">
                     ✦
                   </span>
                   {item}
@@ -265,7 +265,7 @@ export default function Home() {
             </ul>
             <Link
               href="/about"
-              className="mt-10 inline-block border-b border-goldenrod/60 pb-1 text-xs font-light tracking-luxe text-espresso uppercase transition-colors hover:border-goldenrod hover:text-teal"
+              className="mt-10 inline-block border-b border-teal/40 pb-1 text-xs font-light tracking-luxe text-espresso uppercase transition-colors hover:border-teal hover:text-teal"
             >
               More About Jennifer <span aria-hidden>→</span>
             </Link>
@@ -282,12 +282,12 @@ export default function Home() {
             <h2 id="process-heading" className="mt-6 font-display text-3xl tracking-wide sm:text-4xl">
               Your Journey, Thoughtfully Guided
             </h2>
-            <span aria-hidden className="mx-auto mt-8 block h-px w-16 bg-goldenrod" />
+            <span aria-hidden className="mx-auto mt-8 block h-px w-16 bg-cream/50" />
           </div>
           <ol className="mt-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-cream/10">
             {planningSteps.map(({ title, body }, i) => (
               <li key={title} className="reveal text-center lg:px-8">
-                <p className="font-display text-5xl text-goldenrod italic">
+                <p className="font-display text-5xl text-cream/70 italic">
                   {String(i + 1).padStart(2, "0")}
                 </p>
                 <h3 className="mt-6 font-display text-xl tracking-wide">{title}</h3>
@@ -298,7 +298,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="guide-heading" className="bg-[#E3EDEF] px-6 py-24 text-center sm:py-28">
+      <section aria-labelledby="guide-heading" className="bg-white/60 px-6 py-24 text-center sm:py-28">
         <div className="reveal mx-auto max-w-3xl">
           <p className="text-[11px] font-light tracking-airy text-teal uppercase sm:text-xs">
             Free Guide
@@ -309,7 +309,7 @@ export default function Home() {
           >
             Want to Learn More About How We Work Together?
           </h2>
-          <span aria-hidden className="mx-auto my-8 block h-px w-16 bg-goldenrod" />
+          <span aria-hidden className="mx-auto my-8 block h-px w-16 bg-teal" />
           <p className="mx-auto mb-10 max-w-xl text-base leading-8 font-light text-espresso/80">
             Share your name and email to receive the How We Work Together
             Services &amp; Investment Guide: each service, what&apos;s included,
@@ -340,10 +340,10 @@ export default function Home() {
           <h2 className="mt-6 font-display text-4xl leading-tight tracking-wider text-balance sm:text-6xl lg:text-5xl xl:text-6xl">
             Your Next Gathering Starts Here
           </h2>
-          <span aria-hidden className="mx-auto my-10 block h-px w-16 bg-goldenrod lg:mx-0" />
+          <span aria-hidden className="mx-auto my-10 block h-px w-16 bg-cream/60 lg:mx-0" />
           <Link
             href="/start-here"
-            className="inline-block bg-teal px-8 py-3 text-sm font-light tracking-widest text-white uppercase transition-colors hover:bg-[#0d3f4c]"
+            className="inline-block bg-teal px-8 py-3 text-sm font-light tracking-widest text-cream uppercase transition-colors hover:bg-espresso"
           >
             Start Planning
           </Link>

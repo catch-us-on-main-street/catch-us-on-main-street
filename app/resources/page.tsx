@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 const linkClass =
-  "mt-auto inline-block self-center border-b border-goldenrod/60 pb-1 text-xs font-light tracking-luxe uppercase transition-colors hover:border-goldenrod hover:text-teal";
+  "mt-auto inline-block self-center border-b border-teal/40 pb-1 text-xs font-light tracking-luxe uppercase transition-colors hover:border-teal hover:text-teal";
 
 export default function ResourcesPage() {
   const resources = [
@@ -53,7 +53,7 @@ export default function ResourcesPage() {
         <p>Free guides, notes, and stories for families who love to travel well.</p>
       </PageIntro>
 
-      <section aria-labelledby="guide-heading" className="bg-[#E3EDEF] px-6 py-20">
+      <section aria-labelledby="guide-heading" className="bg-white/60 px-6 py-20">
         <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[1fr_1.6fr] md:gap-16">
           <div className="relative mx-auto aspect-[4/5] w-full max-w-xs overflow-hidden">
             <Image
@@ -84,7 +84,7 @@ export default function ResourcesPage() {
             <li key={title} className="reveal flex flex-col border border-espresso/15 bg-white/40 px-8 py-10 text-center">
               <p className="text-[11px] font-light tracking-luxe text-teal uppercase">{eyebrow}</p>
               <h2 className="mt-3 font-display text-xl tracking-wide">{title}</h2>
-              <span aria-hidden className="mx-auto my-5 block h-px w-10 bg-goldenrod" />
+              <span aria-hidden className="mx-auto my-5 block h-px w-10 bg-teal" />
               <p className="mb-8 leading-7 font-light text-espresso/75">{body}</p>
               {!href ? (
                 <p className="mt-auto text-xs font-light tracking-luxe text-espresso/50 uppercase">Coming Soon</p>

@@ -9,8 +9,8 @@ import advisorElevator from "../../public/advisor-elevator.jpg";
 import brochuresMarble from "../../public/brochures-marble.jpg";
 
 export const metadata: Metadata = {
-  title: "How We Work Together",
-  description: "Our process, from your complimentary Discovery Call to the day you travel, and when you'll hear from me.",
+  title: "The Process",
+  description: "The process, from your complimentary Discovery Call to the day you travel, and when you'll hear from me.",
 };
 
 const inPractice = [
@@ -28,7 +28,7 @@ const inPractice = [
   },
   {
     title: "Disney & Theme Parks",
-    body: "Lightning Lane strategy, dining reservations, day-by-day park routing, and specialty experiences.",
+    body: "Dining and Lightning Lane strategy, day-by-day park routing, and specialty experiences.",
   },
 ];
 
@@ -36,7 +36,7 @@ export default function HowWeWorkPage() {
   return (
     <main className="flex-1 pb-24">
       <PageBanner image={brochuresMarble} focus="60% center" />
-      <PageIntro eyebrow="Our Process" title="How We Work Together">
+      <PageIntro eyebrow="How It Works" title="The Process">
         <p>
           An advisor who stays in your corner from our first call until you&apos;re home. When a flight
           changes or a plan shifts, I&apos;m already working on it, so you can keep enjoying your trip.
@@ -49,7 +49,7 @@ export default function HowWeWorkPage() {
           <ol className="mt-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-cream/10">
             {planningSteps.map(({ title, body }, i) => (
               <li key={title} className="reveal text-center lg:px-8">
-                <p className="font-display text-5xl text-goldenrod italic">{String(i + 1).padStart(2, "0")}</p>
+                <p className="font-display text-5xl text-cream/70 italic">{String(i + 1).padStart(2, "0")}</p>
                 <h3 className="mt-6 font-display text-xl tracking-wide">{title}</h3>
                 <p className="mx-auto mt-4 max-w-xs leading-7 font-light text-cream/70">{body}</p>
               </li>
@@ -116,14 +116,8 @@ export default function HowWeWorkPage() {
         <SectionHeading id="booked-heading" eyebrow="Already Booked?" title="Already Booked It Yourself?" />
         <div className="mt-8 grid gap-5 leading-8 font-light text-espresso/80">
           <p>
-            That&apos;s exactly what The Itinerary is for: I&apos;ll build your day-by-day plan around the
-            trip you&apos;ve already booked.
-          </p>
-          <p>
-            And within a limited window, if it wasn&apos;t booked using points, I can sometimes step in as
-            your advisor of record on hotel and cruise bookings, unlocking the same advisor perks and
-            priority treatment, at no cost to you. Send me your confirmation and I&apos;ll check whether
-            yours qualifies.
+            Send me your confirmation. Within a limited window, I can often step in as your advisor on
+            hotel and cruise bookings, at no cost to you.
           </p>
         </div>
         <p className="mt-8 text-sm font-light text-espresso/60 italic">
@@ -133,13 +127,13 @@ export default function HowWeWorkPage() {
         <div className="mt-14 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <Link
             href={INQUIRY_HREF}
-            className="w-60 bg-teal px-8 py-4 text-xs font-light tracking-luxe text-cream uppercase transition-colors hover:bg-goldenrod"
+            className="w-60 bg-teal px-8 py-4 text-xs font-light tracking-luxe text-cream uppercase transition-colors hover:bg-espresso"
           >
             Start Your Trip
           </Link>
           <Link
             href="/services"
-            className="w-60 border border-espresso/30 px-8 py-4 text-xs font-light tracking-luxe uppercase transition-colors hover:border-goldenrod hover:bg-goldenrod hover:text-cream"
+            className="w-60 border border-espresso/30 px-8 py-4 text-xs font-light tracking-luxe uppercase transition-colors hover:border-teal hover:bg-teal hover:text-cream"
           >
             Compare Services
           </Link>

@@ -76,7 +76,7 @@ export default function AboutPage() {
 
       <section className="mx-auto grid max-w-5xl items-center gap-14 px-6 py-24 md:grid-cols-[1fr_1.2fr]">
         <div className="reveal relative mx-auto w-full max-w-sm">
-          <div aria-hidden className="absolute inset-0 -translate-x-4 translate-y-4 border border-goldenrod/60" />
+          <div aria-hidden className="absolute inset-0 -translate-x-4 translate-y-4 border border-teal/40" />
           <div className="relative aspect-[4/5] overflow-hidden">
             <Image
               src={advisorPortrait}
@@ -93,7 +93,7 @@ export default function AboutPage() {
           <h2 className="font-display text-4xl tracking-wide text-espresso">
             Hello, I&apos;m <span className="italic">Jennifer</span>
           </h2>
-          <span aria-hidden className="mx-auto block h-px w-16 bg-goldenrod md:mx-0" />
+          <span aria-hidden className="mx-auto block h-px w-16 bg-teal md:mx-0" />
           <p>
             After more than 15 years in corporate consulting, I brought the same
             attention to detail, organization, and client care to the work I love
@@ -122,7 +122,7 @@ export default function AboutPage() {
               <h3 className="font-display text-xl tracking-wide">{title}</h3>
               <span
                 aria-hidden
-                className="mx-auto my-6 block h-px w-10 bg-goldenrod"
+                className="mx-auto my-6 block h-px w-10 bg-teal"
               />
               <p className="leading-7 font-light text-espresso/75">{body}</p>
             </article>
@@ -133,7 +133,7 @@ export default function AboutPage() {
       <div className="mt-16 text-center">
         <Link
           href="/start-here"
-          className="inline-block bg-teal px-10 py-4 text-xs font-light uppercase tracking-luxe text-cream transition-colors duration-300 hover:bg-goldenrod"
+          className="inline-block bg-teal px-10 py-4 text-xs font-light uppercase tracking-luxe text-cream transition-colors duration-300 hover:bg-espresso"
         >
           Start Your Trip Inquiry
         </Link>

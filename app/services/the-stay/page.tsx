@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { ServiceDetail } from "../../_components/service-detail";
+import { services } from "../../_components/site-info";
 import keyHandoff from "../../../public/key-handoff.jpg";
 
 export const metadata: Metadata = {
-  title: "The Stay",
-  description:
-    "Your hotel, resort, or ship booked with care and Catch Us on Main Street perks, for families who already have the big picture.",
+  title: services.stay.name,
+  description: `${services.stay.summary} ${services.stay.fee}.`,
 };
 
 export default function TheStayPage() {

@@ -15,18 +15,20 @@ Roadmap and website requests: https://claude.ai/artifact/TYrDVciduh111T1T46m3L6
 
 ## Brand
 
-- Colors (in `tailwind.config.ts`): teal `#0F4C5C`, espresso `#261E1B`, cream `#F5F2EF` (page background), goldenrod `#B8860B` (accents and thin rules).
+- Colors (in `tailwind.config.ts`), three only since Dec 16, 2026: cream `#F5F2EF` (page backgrounds, and text on teal or espresso), teal `#0F4C5C` (headlines, buttons, links, accents, thin rules, full-color sections), espresso `#261E1B` (body text and the footer). White is fine for cards. No goldenrod or mauve, or lighter golds or pinks made from them. Never teal text on espresso or espresso text on teal: on espresso and over photos, accents are cream.
+- Logos: her `1.png` espresso, `2.png` cream (as `public/logo-cream*.png`, for teal, espresso or photo backgrounds), `3.png` teal (as `public/logo.png`). Never `4.png` or `5.png`.
 - Fonts: Playfair Display (`font-display`) for headings, Geist for body text.
-- Look: quiet luxury, modeled on thebookingclubtravel.com and maryyosttravel.com. Small uppercase eyebrows with wide letter spacing (`tracking-luxe`, `tracking-airy`), light-weight body text, lots of space, and short goldenrod divider lines.
+- Look: quiet luxury, modeled on thebookingclubtravel.com and maryyosttravel.com. Small uppercase eyebrows with wide letter spacing (`tracking-luxe`, `tracking-airy`), light-weight body text, lots of space, and short teal divider lines (cream on dark backgrounds).
 - Voice: warm, calm, and family-first. Focus on what the family feels, not on luxury jargon. Never use hype or exclamation marks.
 
 ## Business facts
 
 These live in `app/_components/site-info.ts`, so change them there and every page picks them up.
 
-- Tiers: The Stay $200 · The Full Journey from $400 · The Milestone Journey from $650. Final fees are set after the discovery call.
+- Services (Dec 16, 2026): The Concierge Journey from $650 · The Stay, complimentary or $200 · The Itinerary $250, added to a Stay · Group Trips and Family Reunions by custom proposal. **Every price is in `app/_components/pricing.ts` and nowhere else.** Never publish the old names (The Full Journey, The Milestone Journey, The Main Street Experience, The Storyline Trip, Hotel Only), "$400" as a starting fee, "trip design fee", "consultation", commission or how suppliers pay, add-on amounts, a price for planning a trip booked elsewhere, or anything saying the fee pays for Disney dining, ride or Lightning Lane reservations. No Disney logos, characters or castle imagery.
+- Writing: no em dashes, "I" not "we" for the business, and "Catch Us on Main Street Travel Co." in every page title.
 - Client hours: Monday to Thursday, 9:30 AM to 2:30 PM CT. Evening calls Tuesday and Thursday, 7 to 8 PM CT.
-- Inquiries go through Travefy (`INQUIRY_FORM_URL`). The current link returns 404 and needs the working one from her Travefy account.
+- Inquiries go through her Travefy form (`INQUIRY_FORM_URL`, on catchusonmainstreet.com), which clients use today. The on-site form is built but stays off (`INQUIRY_FORM_MODE`) until the move is agreed with her. See `docs/inquiry-form-migration.md`.
 - Specialties: credentialed Disney and Universal advisor, travel planning around food allergies and medical needs, multigenerational trips.
 
 ## Where things are
@@ -39,4 +41,4 @@ These live in `app/_components/site-info.ts`, so change them there and every pag
 
 ## Before calling a change done
 
-Run `npm run lint` and `npm run build`. Then check the changed pages at phone (390px), tablet (768px), and laptop (1440px) widths for overflow, broken images, and missing alt text.
+Run `npm run check` (lint, content tests, build, built-page tests). Follow `TESTING.md`. Then check the changed pages at phone (390px), tablet (768px), and laptop (1440px) widths for overflow, broken images, and missing alt text.

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-// Eyebrow, heading and a short goldenrod rule: the opening of most sections.
+// Eyebrow, heading and a short rule (teal on cream, cream on espresso): the opening of most sections.
 export function SectionHeading({
   id,
   eyebrow,
@@ -38,7 +38,7 @@ export function SectionHeading({
       </Tag>
       <span
         aria-hidden
-        className={`mt-8 block h-px w-16 bg-goldenrod ${centered ? "mx-auto" : "mx-auto md:mx-0"}`}
+        className={`mt-8 block h-px w-16 ${tone === "dark" ? "bg-cream/50" : "bg-teal"} ${centered ? "mx-auto" : "mx-auto md:mx-0"}`}
       />
     </div>
   );
