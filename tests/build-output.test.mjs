@@ -181,6 +181,29 @@ test("form: the Discovery Call link is never on a page before someone submits", 
   }
 });
 
+test("sitemap: lists every page except Coming Soon ones", () => {
+  const xml = readFileSync(path.join(appDir, "sitemap.xml.body"), "utf8");
+  const listed = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname).sort();
+  const expected = pages.map((p) => p.route).filter((r) => r !== "/partners").sort();
+  assert.deepEqual(listed, expected, "Add new pages to app/sitemap.ts.");
+  assert.match(readFileSync(path.join(appDir, "robots.txt.body"), "utf8"), /Sitemap: https:\/\/\S+\/sitemap\.xml/);
+});
+
+test("sharing previews: every page has its own title, description, address and an image", () => {
+  for (const { route, html } of pages) {
+    const tag = (key) => decode(html.match(new RegExp(`<meta (?:property|name)="${key}" content="([^"]*)"`))?.[1] ?? "");
+    assert.equal(tag("og:title"), decode(html.match(/<title>([\s\S]*?)<\/title>/)[1]), `${route}: og:title`);
+    assert.ok(tag("description"), `${route}: description`);
+    assert.equal(tag("og:description"), tag("description"), `${route}: og:description`);
+    assert.equal(new URL(tag("og:url")).pathname, route, `${route}: og:url`);
+    assert.match(tag("og:image"), /^https:\/\/\S+opengraph-image/, `${route}: og:image`);
+    assert.ok(tag("og:image:alt"), `${route}: og:image:alt`);
+    assert.equal(tag("twitter:card"), "summary_large_image", `${route}: twitter:card`);
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+    assert.ok(canonical && new URL(canonical).pathname === route, `${route}: canonical ${canonical}`);
+  }
+});
+
 test("images: every image has alt text", () => {
   for (const { route, html } of pages) {
     const missing = [...html.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]).filter((tag) => !/\balt="/.test(tag));
