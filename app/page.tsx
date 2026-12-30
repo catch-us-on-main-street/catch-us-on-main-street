@@ -6,7 +6,8 @@ import brochuresBedside from "../public/brochures-bedside.jpg";
 import brochuresMarble from "../public/brochures-marble.jpg";
 import overwaterVillas from "../public/overwater-villas.jpg";
 import passportsOrganizer from "../public/passports-organizer.jpg";
-import { planningSteps, tickerPhrases } from "./_components/site-info";
+import { ProcessSteps } from "./_components/process-steps";
+import { tickerPhrases } from "./_components/site-info";
 
 // Photos in mixed orientations; `focus` keeps each subject in frame when cropped to a tall 4:5 tile.
 const experiences = [
@@ -283,17 +284,9 @@ export default function Home() {
             </h2>
             <span aria-hidden className="mx-auto mt-8 block h-px w-16 bg-cream/50" />
           </div>
-          <ol className="mt-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-cream/10">
-            {planningSteps.map(({ title, body }, i) => (
-              <li key={title} className="reveal text-center lg:px-8">
-                <p className="font-display text-5xl text-cream/70 italic">
-                  {String(i + 1).padStart(2, "0")}
-                </p>
-                <h3 className="mt-6 font-display text-xl tracking-wide">{title}</h3>
-                <p className="mx-auto mt-4 max-w-xs leading-7 font-light text-cream/70">{body}</p>
-              </li>
-            ))}
-          </ol>
+          <div className="mt-16">
+            <ProcessSteps tone="dark" />
+          </div>
         </div>
       </section>
 

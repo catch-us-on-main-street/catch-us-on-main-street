@@ -31,22 +31,32 @@ export const clientHours = [
   { label: "Evening Calls", days: "Tuesday and Thursday", time: "7:00 to 8:00 PM CT" },
 ];
 
+// The process, word for word from page 3 of Jennifer's guide.
 export const planningSteps = [
   {
-    title: "Share Your Trip",
-    body: "Complete the inquiry form with your travelers, dates, and the experience you're dreaming of.",
+    title: "Understand",
+    body: "Your form gives me the basics. On our Discovery Call, I learn your people, must-haves and budget.",
+    youHave: "the right service and your exact fee",
   },
   {
-    title: "Discovery Call",
-    body: "A complimentary 30-minute call to talk through your family's needs and priorities, and the service that fits.",
+    title: "Design",
+    body: "I research, compare, and build your trip around what you told me.",
+    youHave: "a custom proposal with up to three options, plus a clear recommendation: my top pick and why",
   },
   {
-    title: "Thoughtful Planning",
-    body: "Once confirmed, your journey is designed around your family, with every detail handled for you.",
+    title: "Refine",
+    body: "You tell me what fits and what doesn't, and I adjust the plan.",
+    youHave: "a final plan you feel good about",
   },
   {
-    title: "Travel With Ease",
-    body: "Your final itinerary and documents arrive before you go, so all that's left is to enjoy the trip.",
+    title: "Secure",
+    body: "I book your trip, track your payments, and document your travel insurance choice.",
+    youHave: "every confirmation in one place",
+  },
+  {
+    title: "Support",
+    body: "I get you ready to go, and I'm here if a booking goes wrong while you travel.",
+    youHave: "someone in your corner",
   },
 ];
 

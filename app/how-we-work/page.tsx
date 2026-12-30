@@ -3,8 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { PageBanner } from "../_components/page-banner";
 import { PageIntro } from "../_components/page-intro";
+import { ProcessSteps } from "../_components/process-steps";
 import { SectionHeading } from "../_components/section-heading";
-import { clientHours, INQUIRY_HREF, planningSteps } from "../_components/site-info";
+import { clientHours, INQUIRY_HREF } from "../_components/site-info";
 import advisorElevator from "../../public/advisor-elevator.jpg";
 import brochuresMarble from "../../public/brochures-marble.jpg";
 
@@ -38,23 +39,24 @@ export default function HowWeWorkPage() {
       <PageBanner image={brochuresMarble} focus="60% center" />
       <PageIntro eyebrow="How It Works" title="The Process">
         <p>
-          An advisor who stays in your corner from our first call until you&apos;re home. When a flight
-          changes or a plan shifts, I&apos;m already working on it, so you can keep enjoying your trip.
+          My change management background shapes how I plan: you always know what&apos;s happening and what
+          comes next.
         </p>
       </PageIntro>
 
       <section aria-labelledby="steps-heading" className="bg-espresso px-6 py-24 text-cream">
         <div className="mx-auto max-w-7xl">
-          <SectionHeading id="steps-heading" eyebrow="The Process" title="Your Client Journey" tone="dark" />
-          <ol className="mt-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-cream/10">
-            {planningSteps.map(({ title, body }, i) => (
-              <li key={title} className="reveal text-center lg:px-8">
-                <p className="font-display text-5xl text-cream/70 italic">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="mt-6 font-display text-xl tracking-wide">{title}</h3>
-                <p className="mx-auto mt-4 max-w-xs leading-7 font-light text-cream/70">{body}</p>
-              </li>
-            ))}
-          </ol>
+          <SectionHeading id="steps-heading" eyebrow="The Process" title="From First Call to Welcome Home" tone="dark" />
+          <div className="mt-16">
+            <ProcessSteps tone="dark" />
+          </div>
+          <div className="mx-auto mt-20 max-w-2xl border-t border-cream/15 pt-14 text-center">
+            <h3 className="font-display text-2xl tracking-wide">Then we talk about where to next.</h3>
+            <p className="mt-4 leading-8 font-light text-cream/75">
+              When you&apos;re home, I&apos;ll ask what you loved and what you&apos;d do differently. I keep
+              what I learn about your family, so your next trip starts from there, not from scratch.
+            </p>
+          </div>
         </div>
       </section>
 

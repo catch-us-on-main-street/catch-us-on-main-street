@@ -6,8 +6,8 @@ import {
   clientHours,
   INQUIRY_FORM_MODE,
   INQUIRY_FORM_URL,
-  planningSteps,
 } from "../_components/site-info";
+import { ProcessSteps } from "../_components/process-steps";
 import yachtCove from "../../public/yacht-cove.jpg";
 
 export const metadata: Metadata = {
@@ -24,7 +24,7 @@ export default function StartHerePage() {
         <p>
           Planning starts with a simple inquiry. Share who&apos;s traveling and
           what you&apos;re dreaming of, and I reply within one business day to set
-          up your complimentary Discovery Call.
+          up your complimentary 30-minute Discovery Call.
         </p>
       </PageIntro>
 
@@ -49,20 +49,12 @@ export default function StartHerePage() {
         )}
       </section>
 
-      <ol className="mx-auto grid max-w-7xl gap-6 px-6 sm:grid-cols-2 lg:grid-cols-4">
-        {planningSteps.map(({ title, body }, i) => (
-          <li
-            key={title}
-            className="reveal border border-espresso/15 bg-white/40 p-10 text-center"
-          >
-            <p className="font-display text-4xl text-teal italic">
-              {String(i + 1).padStart(2, "0")}
-            </p>
-            <h2 className="mt-4 font-display text-xl tracking-wide">{title}</h2>
-            <p className="mt-4 leading-7 font-light text-espresso/75">{body}</p>
-          </li>
-        ))}
-      </ol>
+      <section aria-labelledby="steps-heading" className="mx-auto max-w-7xl px-6">
+        <h2 id="steps-heading" className="mb-14 text-center font-display text-3xl tracking-wide sm:text-4xl">
+          From First Call to Welcome Home
+        </h2>
+        <ProcessSteps />
+      </section>
 
 
       <section className="mx-auto mt-16 max-w-3xl px-6">

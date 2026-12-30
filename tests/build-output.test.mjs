@@ -109,6 +109,7 @@ const allowedWe = [
   /how we can work together/gi,
   /catch us on main street/gi,
   /our (first call|discovery call)/gi,
+  /then we talk about where to next/gi,
   /our home base|our (own|three kids|children)|our family's/gi,
   /plan our own/gi,
   // FAQ questions, asked in the family's voice.
@@ -175,6 +176,14 @@ test("add-on fees stay off the site", () => {
   const banned = /\$75\b|\$150\b|\$550\b|per extra room|extra round of changes|short-notice/i;
   for (const { route, html } of pages) {
     assert.doesNotMatch(visibleText(html), banned, route);
+  }
+});
+
+test("process: her five steps, in order, wherever the process appears", () => {
+  for (const route of ["/", "/how-we-work", "/start-here"]) {
+    const steps = [...page(route).matchAll(/<h3[^>]*>(Understand|Design|Refine|Secure|Support)<\/h3>/g)].map((m) => m[1]);
+    assert.deepEqual(steps, ["Understand", "Design", "Refine", "Secure", "Support"], route);
+    assert.doesNotMatch(visibleText(page(route)), /Share Your Trip|Thoughtful Planning|Travel With Ease/, route);
   }
 });
 
