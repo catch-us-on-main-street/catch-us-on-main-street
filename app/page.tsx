@@ -6,7 +6,6 @@ import brochuresBedside from "../public/brochures-bedside.jpg";
 import brochuresMarble from "../public/brochures-marble.jpg";
 import overwaterVillas from "../public/overwater-villas.jpg";
 import passportsOrganizer from "../public/passports-organizer.jpg";
-import { GuideDownload } from "./_components/guide-download";
 import { planningSteps, tickerPhrases } from "./_components/site-info";
 
 // Photos in mixed orientations; `focus` keeps each subject in frame when cropped to a tall 4:5 tile.
@@ -87,7 +86,7 @@ export default function Home() {
               href="/start-here"
               className="rounded-none bg-teal px-8 py-3.5 text-sm font-light tracking-widest text-cream uppercase transition-colors hover:bg-espresso focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream"
             >
-              Start Planning
+              Start Your Trip Inquiry
             </Link>
             <Link
               href="/services"
@@ -242,7 +241,7 @@ export default function Home() {
             <span aria-hidden className="mx-auto mt-8 block h-px w-16 bg-teal md:mx-0" />
             <div className="mt-8 grid gap-5 text-base leading-8 font-light text-espresso/80 sm:text-lg">
               <p>
-                After more than 15 years in corporate consulting, I brought the
+                After more than 15 years in management consulting, I brought the
                 same attention to detail and client care to the work I love most:
                 designing travel that families remember.
               </p>
@@ -298,27 +297,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="guide-heading" className="bg-white/60 px-6 py-24 text-center sm:py-28">
-        <div className="reveal mx-auto max-w-3xl">
-          <p className="text-[11px] font-light tracking-airy text-teal uppercase sm:text-xs">
-            Free Guide
-          </p>
-          <h2
-            id="guide-heading"
-            className="mt-6 font-display text-3xl tracking-wide text-balance text-espresso sm:text-4xl"
-          >
-            Want to Learn More About How We Work Together?
-          </h2>
-          <span aria-hidden className="mx-auto my-8 block h-px w-16 bg-teal" />
-          <p className="mx-auto mb-10 max-w-xl text-base leading-8 font-light text-espresso/80">
-            Share your name and email to receive the How We Work Together
-            Services &amp; Investment Guide: each service, what&apos;s included,
-            and how planning fees work.
-          </p>
-          <GuideDownload />
-        </div>
-      </section>
-
       {/* She stands just left of centre in the photo, so on wide screens the text moves to the right half to keep her in view. */}
       <section className="relative isolate overflow-hidden px-6 py-32 text-center text-cream sm:py-44 lg:px-16 lg:text-left">
         <Image
@@ -345,7 +323,7 @@ export default function Home() {
             href="/start-here"
             className="inline-block bg-teal px-8 py-3 text-sm font-light tracking-widest text-cream uppercase transition-colors hover:bg-espresso"
           >
-            Start Planning
+            Start Your Trip Inquiry
           </Link>
         </div>
       </section>

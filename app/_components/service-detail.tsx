@@ -2,8 +2,8 @@ import Link from "next/link";
 import type { StaticImageData } from "next/image";
 import { PageBanner } from "./page-banner";
 import { PageIntro } from "./page-intro";
-import { IncludesList, NoteBox, StayOptions } from "./service-blocks";
-import { INQUIRY_HREF, servicePages, services, type ServiceSlug } from "./site-info";
+import { IncludesList, NoteBox, ThemeParks } from "./service-blocks";
+import { everyService, INQUIRY_HREF, servicePages, services, type ServiceSlug } from "./site-info";
 
 // Page for one service. The words come from `services` in site-info.ts and the prices from
 // pricing.ts, so the Services page and these pages never disagree.
@@ -18,7 +18,6 @@ export function ServiceDetail({
 }) {
   const service = servicePages.find((s) => s.slug === slug)!;
   const others = servicePages.filter((s) => s.slug !== slug);
-  const { concierge, stay, itinerary } = services;
 
   return (
     <main className="flex-1 pb-24">
@@ -28,36 +27,41 @@ export function ServiceDetail({
       </PageIntro>
 
       <section className="mx-auto max-w-3xl px-6">
-        {slug === stay.slug ? (
-          <div className="-mx-6 sm:mx-0">
-            <StayOptions />
-          </div>
-        ) : (
-          <div className="border-y border-espresso/10 py-10 text-center">
-            <p className="text-[11px] font-light tracking-luxe text-teal uppercase">
-              {"label" in service ? service.label : "Planning Fee"}
-            </p>
-            <p className="mt-3 font-display text-4xl text-espresso">{service.fee}</p>
-          </div>
-        )}
+        <div className="border-y border-espresso/10 py-10 text-center">
+          <p className="text-[11px] font-light tracking-luxe text-teal uppercase">Planning Fee</p>
+          <p className="mt-3 font-display text-4xl text-espresso">{service.fee}</p>
+          {service.feeNote && <p className="mt-4 leading-7 font-light text-espresso/75">{service.feeNote}</p>}
+        </div>
 
-        {slug === concierge.slug && (
+        {service.designedFor && (
           <p className="mt-10 text-center leading-8 font-light text-espresso/80">
-            <span className="font-normal text-espresso">Best for:</span> {concierge.bestFor}
+            <span className="font-normal text-espresso">Designed for:</span> {service.designedFor}
           </p>
         )}
 
-        <h2 className="mt-16 text-center font-display text-3xl tracking-wide">What&apos;s Included</h2>
+        <h2 className="mt-16 text-center font-display text-3xl tracking-wide">{service.includesLabel}</h2>
         <span aria-hidden className="mx-auto mt-8 mb-10 block h-px w-16 bg-teal" />
         <div className="sm:text-lg">
           <IncludesList items={service.includes} />
         </div>
 
-        <div className="mt-12">
-          {slug === stay.slug && <NoteBox label="Not included:">{stay.notIncluded}</NoteBox>}
-          {slug === itinerary.slug && <NoteBox label="Good to know:">{itinerary.note}</NoteBox>}
+        <div className="mt-12 grid gap-4">
+          {service.notes.map(({ label, body }) => (
+            <NoteBox key={label} label={label}>
+              {body}
+            </NoteBox>
+          ))}
+          <NoteBox>{everyService}</NoteBox>
         </div>
+      </section>
 
+      {slug === services.concierge.slug && (
+        <div className="mt-20">
+          <ThemeParks />
+        </div>
+      )}
+
+      <section aria-label="Next step" className="mx-auto max-w-3xl px-6">
         <div className="mt-14 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <Link
             href={INQUIRY_HREF}
@@ -78,7 +82,7 @@ export function ServiceDetail({
         <p className="text-[11px] font-light tracking-airy text-teal uppercase sm:text-xs">
           Other Ways to Work Together
         </p>
-        <ul className="mt-6 flex flex-col justify-center gap-4 sm:flex-row sm:gap-12">
+        <ul className="mt-6 flex flex-col justify-center gap-4 sm:flex-row sm:flex-wrap sm:gap-x-12">
           {others.map(({ slug: s, name }) => (
             <li key={s}>
               <Link

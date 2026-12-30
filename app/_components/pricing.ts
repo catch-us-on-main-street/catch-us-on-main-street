@@ -2,22 +2,37 @@
 // pages, the FAQ, the inquiry form and the page descriptions all follow. `npm test` fails if a
 // dollar amount is typed anywhere else in app/.
 //
-// Approved by Jennifer on December 16, 2026. She may adjust them after her planning fee training.
+// From Jennifer's guide and email of December 2026. Effective January 4, 2027.
 
 export const prices = {
+  /** The Stay, planning fee. */
+  stay: 200,
+  /** The Stay is complimentary from this amount, before taxes, fees and flights, when they know the exact booking. */
+  stayComplimentaryFrom: 4000,
+  /** The Curated Journey, up to six travelers. */
+  curated: 450,
   /** The Concierge Journey, starting fee. */
   concierge: 650,
-  /** Top of the typical Concierge Journey range ("most land between $650 and $1,500"). */
+  /** Top of the typical Concierge Journey range. */
   conciergeTypicalHigh: 1500,
-  /** The Stay with selection help: up to three options compared, one recommended. */
-  stayWithHelp: 200,
-  /** The Stay for Walt Disney World, Disneyland and Universal vacations. */
-  stayThemePark: 200,
-  /** The Stay is complimentary for cruise, all-inclusive and resort vacations of this amount or more. */
-  stayComplimentaryFrom: 5000,
-  /** The Itinerary, added to any Stay. */
+  /** The Gathering: setup from the group leader, then an amount per room. */
+  gatheringSetup: 250,
+  gatheringPerRoom: 50,
+  /** The Itinerary, for trips people booked themselves. */
   itinerary: 250,
+  /** Partner perk: hotel credit, when available. Not a fee. */
+  hotelCredit: 100,
 } as const;
+
+/** The worked examples under "Which one fits?". The totals follow the prices above. */
+const exampleCabins = 24;
+const exampleGathering = prices.gatheringSetup + exampleCabins * prices.gatheringPerRoom;
+export const examples = {
+  sailing: 7000,
+  cabins: exampleCabins,
+  gathering: exampleGathering,
+  gatheringPerCabin: Math.round(exampleGathering / exampleCabins),
+};
 
 /** $1,500 style. Fixed to en-US so the server and the browser always agree. */
 export function usd(amount: number): string {

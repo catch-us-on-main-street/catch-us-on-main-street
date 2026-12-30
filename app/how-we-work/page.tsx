@@ -127,13 +127,13 @@ export default function HowWeWorkPage() {
         <div className="mt-14 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <Link
             href={INQUIRY_HREF}
-            className="w-60 bg-teal px-8 py-4 text-xs font-light tracking-luxe text-cream uppercase transition-colors hover:bg-espresso"
+            className="w-72 bg-teal px-8 py-4 text-xs font-light tracking-luxe text-cream uppercase transition-colors hover:bg-espresso"
           >
-            Start Your Trip
+            Start Your Trip Inquiry
           </Link>
           <Link
             href="/services"
-            className="w-60 border border-espresso/30 px-8 py-4 text-xs font-light tracking-luxe uppercase transition-colors hover:border-teal hover:bg-teal hover:text-cream"
+            className="w-72 border border-espresso/30 px-8 py-4 text-xs font-light tracking-luxe uppercase transition-colors hover:border-teal hover:bg-teal hover:text-cream"
           >
             Compare Services
           </Link>

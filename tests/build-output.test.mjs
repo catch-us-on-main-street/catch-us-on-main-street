@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { prices, usd } from "../app/_components/pricing.ts";
+import { examples, prices, usd } from "../app/_components/pricing.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const appDir = path.join(root, ".next", "server", "app");
@@ -57,7 +57,7 @@ const page = (route) => {
 test("the build has every page", () => {
   const routes = pages.map((p) => p.route).sort();
   for (const r of ["/", "/about", "/faq", "/how-we-work", "/policies", "/services", "/start-here",
-    "/services/the-stay", "/services/the-itinerary", "/services/the-concierge-journey"]) {
+    "/services/the-stay", "/services/the-curated-journey", "/services/the-concierge-journey", "/services/the-gathering"]) {
     assert.ok(routes.includes(r), `missing ${r}`);
   }
 });
@@ -110,8 +110,6 @@ const allowedWe = [
   /catch us on main street/gi,
   /our (first call|discovery call)/gi,
   /our home base|our (own|three kids|children)|our family's/gi,
-  /my husband, and our three kids/gi,
-  /for us\. it is where/gi,
   /plan our own/gi,
   // FAQ questions, asked in the family's voice.
   /should we start planning/gi,
@@ -131,31 +129,64 @@ test("services: every price on the page comes from pricing.ts", () => {
     assert.ok(text.includes(usd(amount)), `${key} (${usd(amount)}) is not on the Services page`);
   }
   // A dollar figure on the page that pricing.ts doesn't know about means a price was typed by hand.
-  const known = new Set(Object.values(prices).map(usd));
-  const shown = [...text.matchAll(/\$[\d,]+/g)].map((m) => m[0]);
+  const known = new Set([...Object.values(prices), ...Object.values(examples)].map(usd));
+  const shown = [...text.matchAll(/\$\d+(?:,\d{3})*/g)].map((m) => m[0]);
   assert.deepEqual(shown.filter((s) => !known.has(s)), []);
 });
 
 test("services: the page follows her copy", () => {
   const text = visibleText(page("/services"));
   for (const line of [
-    "How We Work Together",
-    "The only question is how much of the work you want me to carry.",
-    "The Concierge Journey",
-    `Signature service · Starting at ${usd(prices.concierge)}`,
+    "Four Ways to Work Together",
+    "The only question is how much you want me to carry.",
     "The Stay",
-    "Complimentary",
-    "Not included:",
-    "The Itinerary",
-    `Add to any Stay · ${usd(prices.itinerary)}`,
-    "Group Trips and Family Reunions",
-    "Custom proposal",
-    "Already booked?",
+    `it costs ${usd(prices.stayComplimentaryFrom)} or more before taxes, fees and flights`,
+    "The Curated Journey",
+    "up to six travelers",
+    `From ${usd(prices.concierge)}`,
+    "Why Theme Parks Are a Concierge Journey",
+    "The Gathering",
+    `${usd(prices.gatheringSetup)} + ${usd(prices.gatheringPerRoom)} per room`,
+    "Which One Fits?",
+    "Already booked your trip?",
+    "Theme parks aren't included.",
     "How Planning Fees Work",
-    "complimentary 15-minute Discovery Call",
+    "complimentary 30-minute Discovery Call",
     "Start Your Trip Inquiry",
   ]) {
     assert.ok(text.includes(line), `missing: ${line}`);
+  }
+});
+
+test("Discovery Call is 30 minutes everywhere", () => {
+  for (const { route, html } of pages) {
+    assert.doesNotMatch(visibleText(html), /\b(15|fifteen)[- ]minute/i, route);
+  }
+});
+
+test("the guide is not posted, linked or offered (Jennifer sends it once a call is booked)", () => {
+  assert.deepEqual(readdirSync(path.join(root, "public")).filter((f) => /\.pdf$/i.test(f)), []);
+  for (const { route, html } of pages) {
+    assert.doesNotMatch(html, /\.pdf|guide-request|(get|download) the guide/i, route);
+  }
+});
+
+test("add-on fees stay off the site", () => {
+  const banned = /\$75\b|\$150\b|\$550\b|per extra room|extra round of changes|short-notice/i;
+  for (const { route, html } of pages) {
+    assert.doesNotMatch(visibleText(html), banned, route);
+  }
+});
+
+test("about: her note, with Why Main Street", () => {
+  const text = visibleText(page("/about"));
+  assert.ok(text.includes("You're the one who plans everything for everybody."));
+  assert.ok(text.includes("Why Main Street?"));
+});
+
+test("buttons: links to the inquiry page all say Start Your Trip Inquiry", () => {
+  for (const { route, html } of pages) {
+    assert.doesNotMatch(visibleText(html), /Start Planning|Start Your Trip(?! Inquiry)/, route);
   }
 });
 

@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { GuideDownload } from "../_components/guide-download";
 import { PageIntro } from "../_components/page-intro";
-import { SectionHeading } from "../_components/section-heading";
 import { socials } from "../_components/site-info";
-import passportsTote from "../../public/passports-tote.jpg";
 
 export const metadata: Metadata = {
   title: "Resources",
-  description: "Free travel planning resources: the How We Work Together guide, Travel Notes, Substack, and more.",
+  description: "Travel planning resources: Travel Notes, Substack, Instagram, and answers to common questions.",
 };
 
 const linkClass =
@@ -50,34 +46,10 @@ export default function ResourcesPage() {
   return (
     <main className="flex-1 pb-24">
       <PageIntro eyebrow="Resources" title="Plan With a Little Help">
-        <p>Free guides, notes, and stories for families who love to travel well.</p>
+        <p>Notes, stories, and answers for families who love to travel well.</p>
       </PageIntro>
 
-      <section aria-labelledby="guide-heading" className="bg-white/60 px-6 py-20">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[1fr_1.6fr] md:gap-16">
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-xs overflow-hidden">
-            <Image
-              src={passportsTote}
-              alt="Passports in an organizer beside a Weekend Vibes tote"
-              fill
-              sizes="(min-width: 768px) 20rem, 100vw"
-              placeholder="blur"
-              style={{ objectPosition: "50% 60%" }}
-              className="object-cover"
-            />
-          </div>
-          <div>
-            <SectionHeading id="guide-heading" eyebrow="Free Guide" title="How We Work Together" align="left" />
-            <p className="mt-8 mb-10 text-center leading-8 font-light text-espresso/80 md:text-left">
-              My services, what&apos;s included, how planning fees work, and what to expect from our first
-              call to your welcome home.
-            </p>
-            <GuideDownload />
-          </div>
-        </div>
-      </section>
-
-      <ul className="mx-auto mt-20 grid max-w-6xl gap-6 px-6 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="mx-auto mt-6 grid max-w-6xl gap-6 px-6 sm:grid-cols-2 lg:grid-cols-4">
         {resources.map(({ eyebrow, title, body, href, label }) => {
           const external = href.startsWith("http");
           return (

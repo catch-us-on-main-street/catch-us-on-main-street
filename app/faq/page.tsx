@@ -8,7 +8,7 @@ import sunsetPool from "../../public/sunset-pool.jpg";
 
 export const metadata: Metadata = {
   title: "Frequently Asked Questions",
-  description: "Answers about planning fees, The Stay, The Itinerary, The Concierge Journey, timing, and traveling with food allergies.",
+  description: "Answers about planning fees, The Stay, The Curated Journey, The Concierge Journey, The Gathering, timing, and traveling with food allergies.",
 };
 
 const groups = [
@@ -33,7 +33,7 @@ const groups = [
       },
       {
         q: "What happens after I send an inquiry?",
-        a: "I reply within one business day to set up a complimentary 15-minute Discovery Call. I learn about your vision and your travelers, and recommend the service that fits.",
+        a: "I reply within one business day to set up a complimentary 30-minute Discovery Call. I learn about your vision and your travelers, and recommend the service that fits.",
       },
     ],
   },
@@ -42,7 +42,7 @@ const groups = [
     faqs: [
       {
         q: "Why is there a planning fee?",
-        a: `It covers the research, design and expertise that go into your trip. The Concierge Journey starts at ${usd(prices.concierge)}, and most land between ${usd(prices.concierge)} and ${usd(prices.conciergeTypicalHigh)}. The Stay is complimentary for cruise, all-inclusive and resort vacations of ${usd(prices.stayComplimentaryFrom)} or more, and ${usd(prices.stayWithHelp)} with selection help or for Disney and theme park vacations. The Itinerary is ${usd(prices.itinerary)}, added to any Stay. The fee is paid before planning begins, is separate from your trip cost, and is non-refundable.`,
+        a: `It covers the research, design and expertise that go into your trip. The Stay is ${usd(prices.stay)}, and complimentary when you've chosen the exact hotel, resort or sailing and it costs ${usd(prices.stayComplimentaryFrom)} or more before taxes, fees and flights. The Curated Journey is ${usd(prices.curated)} for up to six travelers. The Concierge Journey starts at ${usd(prices.concierge)}, and most land between ${usd(prices.concierge)} and ${usd(prices.conciergeTypicalHigh)}. All theme park trips are a Concierge Journey. The Gathering, for 8 or more rooms, is ${usd(prices.gatheringSetup)} to set up plus ${usd(prices.gatheringPerRoom)} per room. The fee is paid before planning begins, is separate from your trip cost, and is non-refundable.`,
       },
       {
         q: "Will I pay more by booking through you?",
@@ -50,7 +50,7 @@ const groups = [
       },
       {
         q: "I already booked my trip. Can you still help?",
-        a: "Send me your confirmation. Within a limited window, I can often step in as your advisor on hotel and cruise bookings, at no cost to you.",
+        a: "Send me your confirmation. Within a limited window, I can often step in as your advisor on hotel and cruise bookings, at no cost to you. If you'd like a plan for the trip you booked yourself, ask me about The Itinerary. Theme parks aren't included.",
       },
       {
         q: "Do you help with travel insurance?",
@@ -63,11 +63,11 @@ const groups = [
     faqs: [
       {
         q: "How far in advance should we start planning?",
-        a: "The earlier, the more choice you have. For The Itinerary, order at least 3 weeks before travel, or 75 days before Disney and other theme parks so your plan lands before dining reservations open.",
+        a: "The earlier, the more choice you have. For The Itinerary, order at least 3 weeks before travel.",
       },
       {
         q: "Can you plan around food allergies or medical needs?",
-        a: "Yes. This is personal for me. Food allergies and medical needs are planned around from day one, with every service.",
+        a: "Yes. This is personal for me. Food allergies and medical needs are planned around from day one, with every service, at no added charge.",
       },
       {
         q: "When will I hear from you?",
@@ -123,13 +123,13 @@ export default function FaqPage() {
       <div className="mt-20 flex flex-col items-center justify-center gap-4 px-6 sm:flex-row">
         <Link
           href={INQUIRY_HREF}
-          className="w-60 bg-teal px-8 py-4 text-center text-xs font-light tracking-luxe text-cream uppercase transition-colors hover:bg-espresso"
+          className="w-72 bg-teal px-8 py-4 text-center text-xs font-light tracking-luxe text-cream uppercase transition-colors hover:bg-espresso"
         >
-          Start Your Trip
+          Start Your Trip Inquiry
         </Link>
         <Link
           href="/resources"
-          className="w-60 border border-espresso/30 px-8 py-4 text-center text-xs font-light tracking-luxe uppercase transition-colors hover:border-teal hover:bg-teal hover:text-cream"
+          className="w-72 border border-espresso/30 px-8 py-4 text-center text-xs font-light tracking-luxe uppercase transition-colors hover:border-teal hover:bg-teal hover:text-cream"
         >
           Free Resources
         </Link>
