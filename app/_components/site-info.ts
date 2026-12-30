@@ -1,6 +1,6 @@
 // Shared business details, so the footer, homepage and Start Here page never drift apart.
 // Prices live in pricing.ts.
-import { prices, usd } from "./pricing";
+import { examples, prices, usd } from "./pricing";
 
 // ---------------------------------------------------------------------------------------------
 // Trip inquiry form
@@ -31,27 +31,36 @@ export const clientHours = [
   { label: "Evening Calls", days: "Tuesday and Thursday", time: "7:00 to 8:00 PM CT" },
 ];
 
+// The process, word for word from page 3 of Jennifer's guide.
 export const planningSteps = [
   {
-    title: "Share Your Trip",
-    body: "Complete the inquiry form with your travelers, dates, and the experience you're dreaming of.",
+    title: "Understand",
+    body: "Your form gives me the basics. On our Discovery Call, I learn your people, must-haves and budget.",
+    youHave: "the right service and your exact fee",
   },
   {
-    title: "Discovery Call",
-    body: "A complimentary 15-minute call to talk through your family's needs and priorities, and the service that fits.",
+    title: "Design",
+    body: "I research, compare, and build your trip around what you told me.",
+    youHave: "a custom proposal with up to three options, plus a clear recommendation: my top pick and why",
   },
   {
-    title: "Thoughtful Planning",
-    body: "Once confirmed, your journey is designed around your family, with every detail handled for you.",
+    title: "Refine",
+    body: "You tell me what fits and what doesn't, and I adjust the plan.",
+    youHave: "a final plan you feel good about",
   },
   {
-    title: "Travel With Ease",
-    body: "Your final itinerary and documents arrive before you go, so all that's left is to enjoy the trip.",
+    title: "Secure",
+    body: "I book your trip, track your payments, and document your travel insurance choice.",
+    youHave: "every confirmation in one place",
+  },
+  {
+    title: "Support",
+    body: "I get you ready to go, and I'm here if a booking goes wrong while you travel.",
+    youHave: "someone in your corner",
   },
 ];
 
 export const INQUIRY_HREF = "/start-here";
-export const GUIDE_PDF = "/how-we-work-together-guide.pdf";
 export const CONTACT_EMAIL = "catchusonmainstreet@gmail.com";
 
 export const socials = {
@@ -63,94 +72,219 @@ export const socials = {
 };
 
 // ---------------------------------------------------------------------------------------------
-// Services, word for word from Jennifer's December 16, 2026 update. The Services page and the three
-// service pages both read from here.
+// Services, from pages 4 to 10 of Jennifer's How We Work Together guide (fees effective January 4,
+// 2027). The Services page and the four service pages both read from here. The guide itself is not
+// posted: she sends it once a Discovery Call is booked. Add-on fees stay off the site.
 // ---------------------------------------------------------------------------------------------
-export const services = {
-  concierge: {
-    slug: "the-concierge-journey",
-    name: "The Concierge Journey",
-    label: "Signature service",
-    fee: `Starting at ${usd(prices.concierge)}`,
-    summary:
-      "Every detail designed and secured, from first idea to welcome home. For the trip you would rather enjoy than plan.",
-    bestFor:
-      "milestone celebrations, multigenerational trips, international and multi-stop journeys, and Disney trips with must-have experiences",
-    includes: [
-      "A 45-minute Planning Kickoff Call on your dates, priorities and must-dos",
-      "Three curated destination and stay options",
-      "Booking of your stay, flights and transfers",
-      "Hard-to-get experiences secured the moment booking opens",
-      "A day-by-day itinerary built around your group",
-      "Two rounds of changes and a pre-departure call",
-      "Text support while you travel, 8 AM to 8 PM local, plus emergencies",
-    ],
-  },
-  stay: {
-    slug: "the-stay",
-    name: "The Stay",
-    fee: `Complimentary or ${usd(prices.stayWithHelp)}`,
-    summary:
-      "You choose the ship, sailing or resort. I book it, add every perk I can, and stay in your corner until you're home.",
-    options: [
-      {
-        fee: "Complimentary",
-        title: "You know exactly what you want.",
-        body: `Cruise, all-inclusive and resort vacations of ${usd(prices.stayComplimentaryFrom)} or more, including Disney Cruise Line®, Aulani and Adventures by Disney®.`,
-      },
-      {
-        fee: usd(prices.stayWithHelp),
-        title: "With selection help.",
-        body: "You know the kind of trip. I compare up to three options side by side, recommend one, and book your pick.",
-      },
-      {
-        fee: usd(prices.stayThemePark),
-        title: "Disney and theme park vacations.",
-        body: "Walt Disney World® Resort, Disneyland® Resort and Universal. Your hotel and park tickets, booked and tracked through final payment.",
-      },
-    ],
-    includes: [
-      "VIP perks at partner hotels, subject to availability",
-      "Payment and deadline tracking",
-      "Advocacy if anything changes before you go",
-    ],
-    notIncluded:
-      "dining, Lightning Lane or a day-by-day plan. Add The Itinerary, or choose The Concierge Journey.",
-  },
-  itinerary: {
-    slug: "the-itinerary",
-    name: "The Itinerary",
-    label: "Add to any Stay",
-    fee: usd(prices.itinerary),
-    summary: "Your trip is booked. Now let's make it unforgettable.",
-    includes: [
-      "A 30-minute planning call on your group, pace and must-dos",
-      "A day-by-day plan in your digital trip app",
-      "A booking-day game plan: what opens when, what to book first, and your backups",
-      "Planning around food allergies, medical needs and nap schedules",
-      "One round of changes",
-    ],
-    note: "You make the reservations, with my plan in hand. One destination, up to 5 days. Order at least 3 weeks before travel, or 75 days for Disney and theme parks.",
-  },
-  groups: {
-    name: "Group Trips and Family Reunions",
-    label: "Custom proposal",
-    summary:
-      "Cruises, all-inclusive resorts and guided tours for reunions, milestone celebrations and friends traveling together. Rooming, payment plans and family communication, handled.",
-  },
+type Service = {
+  slug: string;
+  name: string;
+  fee: string;
+  /** Page 4: the short version, in the four-way comparison. */
+  glance: string;
+  bestFor: string;
+  glanceNote: string;
+  /** Pages 5 to 9: the full version. */
+  summary: string;
+  feeNote?: string;
+  designedFor?: string;
+  includesLabel: string;
+  includes: string[];
+  notes: { label: string; body: string }[];
 };
 
-// The three services with their own page, in the order the Services page shows them.
-export const servicePages = [services.concierge, services.stay, services.itinerary];
-export type ServiceSlug = (typeof servicePages)[number]["slug"];
+const stay = {
+  slug: "the-stay",
+  name: "The Stay",
+  fee: usd(prices.stay),
+  glance:
+    "You know where. I find the right place. A Lookbook of up to three options, then I book your favorite.",
+  bestFor: "Couples' getaways, friends' weekends, and family resort or cruise weeks",
+  glanceNote: `Complimentary if you know exactly what to book and it's ${usd(prices.stayComplimentaryFrom)}+ before taxes, fees and flights`,
+  summary:
+    "You know where you want to go. I help you choose the right place and add partner perks when they're available.",
+  designedFor:
+    "Couples' getaways, friends' weekends and family resort weeks. One destination or one sailing, up to 7 nights.",
+  includesLabel: "What You'll Receive",
+  includes: [
+    "A Lookbook: up to three hotels, resorts or ships, with my top pick and why",
+    "Your hotel, resort or cruise, booked for you",
+    "Payment and deadline tracking",
+    "Price watch until your final payment",
+    "Help with booking problems while you travel",
+  ],
+  notes: [
+    {
+      label: "Already know exactly what you want?",
+      body: `The Stay is complimentary when you've chosen the exact hotel, resort or sailing and it costs ${usd(prices.stayComplimentaryFrom)} or more before taxes, fees and flights. Price watch comes with the ${usd(prices.stay)} planning fee.`,
+    },
+    {
+      label: "Not included:",
+      body: "Planning calls after your Discovery Call, dining, activities, private transfers, and a day-by-day itinerary.",
+    },
+  ],
+} satisfies Service;
+
+const curated = {
+  slug: "the-curated-journey",
+  name: "The Curated Journey",
+  fee: usd(prices.curated),
+  glance:
+    "I design it. You make it your own. Stay and transfers booked, plus a day-by-day plan with dining and activity ideas.",
+  bestFor: "Families and friends who want a plan. One destination or sailing, up to 7 nights.",
+  glanceNote: "For up to six travelers",
+  summary:
+    "Bring your people. I'll bring the plan. For families and friends who want a plan and like making it their own.",
+  designedFor:
+    "One family or circle of friends, up to six travelers, sharing one plan. One destination or one sailing, up to 7 nights.",
+  includesLabel: "What You'll Receive",
+  includes: [
+    "A custom proposal: your full trip design, with up to three places to stay, plus my top pick and why",
+    "Your hotel, resort or cruise, plus transfers, booked for you",
+    "A custom day-by-day itinerary",
+    "Dining and activities suggested, with links and timing so you can book",
+    "One planning call, plus one round of changes",
+    "Price watch until your final payment",
+    "Help with booking problems while you travel",
+  ],
+  notes: [],
+} satisfies Service;
+
+const concierge = {
+  slug: "the-concierge-journey",
+  name: "The Concierge Journey",
+  fee: `From ${usd(prices.concierge)}`,
+  glance:
+    "I handle everything. You just show up. Your whole trip planned and booked, including dining and activity reservations.",
+  bestFor: "Theme parks, milestones, multi-stop or custom international",
+  glanceNote: `Most are ${usd(prices.concierge)} to ${usd(prices.conciergeTypicalHigh)}`,
+  summary: "The trip your kids will still be talking about at their own weddings.",
+  feeNote: `Most land between ${usd(prices.concierge)} and ${usd(prices.conciergeTypicalHigh)}. You'll have your exact fee before planning begins.`,
+  designedFor: "Theme parks, milestone celebrations, several stops, and custom international trips.",
+  includesLabel: "What You'll Receive",
+  includes: [
+    "A custom proposal: your full trip design, including where to go, with up to three options, plus my top pick and why",
+    "Your stays, flights, and transfers, all booked for you",
+    "Dining and activities booked for you, as soon as reservations open",
+    "A custom day-by-day itinerary",
+    "Three calls: kickoff, proposal review, and one before you leave",
+    "Two rounds of changes",
+    "Price watch until your final payment",
+    "Text support while you travel, 8 AM to 8 PM local time, plus emergencies",
+  ],
+  notes: [],
+} satisfies Service;
+
+const gathering = {
+  slug: "the-gathering",
+  name: "The Gathering",
+  fee: `${usd(prices.gatheringSetup)} + ${usd(prices.gatheringPerRoom)} per room`,
+  glance:
+    "I run the group. You enjoy the celebration. Rooms, payments and updates handled for every household.",
+  bestFor: "Reunions and celebrations of 8 or more rooms",
+  glanceNote: "Setup from the group leader, then per room",
+  summary:
+    "For 8 or more rooms on a cruise, at an all-inclusive resort, or on a guided tour. You get the reunion. You're not running the group chat.",
+  feeNote: "Setup from the group leader, then per room.",
+  includesLabel: "What Your Group Receives",
+  includes: [
+    "A custom proposal with up to three sailings or resorts for your group leader",
+    "Group rates and perks, when available",
+    "Room assignments, payment plans, and reminders for every household",
+    "Group updates, so no one has to chase the family",
+    "One group call to answer everyone's questions",
+  ],
+  notes: [
+    {
+      label: "One link for everyone.",
+      body: "Your group's own trip website, with the schedule, what's included, payment dates, and answers to common questions. Share it once. Everyone's covered.",
+    },
+  ],
+} satisfies Service;
+
+export const services = { stay, curated, concierge, gathering };
+
+/** The four services in the guide's order. Each has its own page. */
+export const servicePages: readonly Service[] = [stay, curated, concierge, gathering];
+export type ServiceSlug = (typeof services)[keyof typeof services]["slug"];
+
+/** Page 4: true of every service. */
+export const everyService =
+  "Every service includes payment tracking, your digital trip app, and planning around food allergies, medical and mobility needs at no added charge.";
+
+export const partnerPerks = [
+  {
+    title: "Luxury hotels & resorts",
+    items: [
+      "Daily breakfast for two",
+      `${usd(prices.hotelCredit)} credit or amenity`,
+      "Upgrade, if available",
+      "Early check-in and late checkout, if available",
+    ],
+  },
+  {
+    title: "Boutique hotels",
+    items: [
+      `${usd(prices.hotelCredit)} credit toward dining, spa or activities`,
+      "Upgrade, if available",
+      "On stays of 2+ nights",
+    ],
+  },
+  {
+    title: "Hosted cruises",
+    items: ["A host on board", "Private welcome reception", "A shore event or onboard credit"],
+  },
+];
+
+/** Page 8. */
+export const themeParks = {
+  title: "Why Theme Parks Are a Concierge Journey",
+  intro:
+    "The best park days are planned long before you arrive. My planning fee covers the work that shapes your days:",
+  items: [
+    "Which park on which day, based on your kids' ages and must-dos",
+    "A dining plan and ride strategy, with backups",
+    "Breaks, nap times, and a pace your family can enjoy",
+    "A new plan when something changes, even while you're there",
+  ],
+  closing:
+    "Booking the hotel and tickets is the easy part. The strategy is what makes the trip. I've put it to work with my own three kids. I also make your dining and experience reservations, as early as the booking window allows, at no added charge.",
+};
+
+/** Page 10. The guide's "five friends, three rooms" example is left out: its total includes an add-on fee. */
+export const whichFits = [
+  {
+    trip: `A family of four has picked their ship and sailing, ${usd(examples.sailing)}`,
+    service: stay.name,
+    fee: "Complimentary",
+  },
+  { trip: "A couple wants help choosing an all-inclusive in Jamaica", service: stay.name, fee: stay.fee },
+  {
+    trip: "A family of five wants a beach week in two rooms, with a plan for every day",
+    service: curated.name,
+    fee: curated.fee,
+  },
+  {
+    trip: "A family's first theme park trip, with dining and experiences booked",
+    service: concierge.name,
+    fee: concierge.fee,
+  },
+  { trip: "Grandparents bringing three generations, five rooms", service: concierge.name, fee: concierge.fee },
+  {
+    trip: `A family reunion cruise with ${examples.cabins} cabins`,
+    service: gathering.name,
+    fee: `${usd(examples.gathering)}, about ${usd(examples.gatheringPerCabin)} a cabin`,
+  },
+];
+
+/** One line on the Services page, for trips people booked themselves. It has no page of its own. */
+export const itineraryLine = `The Itinerary is a day-by-day plan for a trip you booked yourself: ${usd(prices.itinerary)}, one destination, up to 7 days, with one planning call and one round of changes. You make the reservations with my plan in hand. Order at least 3 weeks before travel. Theme parks aren't included.`;
 
 // Choices for "How much of the work would you like me to carry?" on the inquiry form.
 // Jennifer's Travefy form should offer these same choices (see docs/inquiry-form-migration.md).
 export const serviceChoices = [
-  services.concierge.name,
-  services.stay.name,
-  `${services.stay.name} plus ${services.itinerary.name}`,
-  "A group trip or family reunion",
+  ...servicePages.map(({ name }) => name),
+  "The Itinerary, for a trip I booked",
   "Not sure yet",
 ];
 
@@ -158,12 +292,8 @@ export const planningFeeFacts = [
   { term: "Why a fee?", body: "It covers the research, design and expertise that go into your trip." },
   { term: "When:", body: "paid before planning begins, separate from your trip cost, and non-refundable." },
   {
-    term: "What moves it:",
-    body: "extra households, extra hotel stops, custom international itineraries and short-notice planning.",
-  },
-  {
-    term: "Typical range:",
-    body: `most Concierge Journeys land between ${usd(prices.concierge)} and ${usd(prices.conciergeTypicalHigh)}.`,
+    term: "Your exact fee:",
+    body: "you'll have it before planning begins.",
   },
 ];
 

@@ -1,7 +1,7 @@
 # Testing
 
 Three levels: automated checks on every change, a short look in the browser on every change, and
-the launch checks from Jennifer's December 16, 2026 update before anything goes live.
+the launch checks from Jennifer's December 2026 updates before anything goes live.
 
 ## 1. Automated (every change)
 
@@ -14,7 +14,7 @@ That runs lint, the content tests, a production build, and the built-page tests.
 | Command | What it checks |
 | --- | --- |
 | `npm test` | Source rules, no build needed: no gold or mauve, only teal, espresso and cream in the palette, no retired service names or phrases, no commission talk, no em dashes, every dollar figure in `pricing.ts`, San Diego testimonial with no name, logos 1, 2 and 3 only, Travefy is the default form, on-site form fields registered with Netlify, Discovery Call link only on the thank-you screen. |
-| `npm run test:build` | The built pages: "Catch Us on Main Street Travel Co." in every title, privacy and terms links in every footer, her policy codes on /policies, no em dashes, "I" not "we", every price on Services matches `pricing.ts`, Services follows her copy, Start Here links to Travefy, no Discovery Call link on any page, alt text on every image, no gold in the shipped CSS. |
+| `npm run test:build` | The built pages: "Catch Us on Main Street Travel Co." in every title, privacy and terms links in every footer, her policy codes on /policies, no em dashes, "I" not "we", every price on Services matches `pricing.ts`, Services follows her guide, the Discovery Call is 30 minutes, the guide PDF and add-on fees are not posted, Start Here links to Travefy, no Discovery Call link on any page, alt text on every image, every page in the sitemap, a sharing preview on every page, no gold in the shipped CSS. |
 | `npm run check:form` | Her live Travefy form loads. Add other links to check, such as the one in her email signature: `npm run check:form -- "<link>"`. Needs the internet. |
 
 When a test fails, its message says which rule and where. If a rule changes (for example, a new

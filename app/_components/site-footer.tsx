@@ -84,7 +84,7 @@ export function SiteFooter({ hasLogo }: { hasLogo: boolean }) {
             href="/start-here"
             className="mt-8 inline-block bg-teal px-8 py-3 text-xs font-light tracking-widest text-cream uppercase transition-colors hover:bg-cream hover:text-teal"
           >
-            Start Planning
+            Start Your Trip Inquiry
           </Link>
         </div>
       </div>

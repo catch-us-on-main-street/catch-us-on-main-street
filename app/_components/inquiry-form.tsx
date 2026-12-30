@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { fieldClass, labelClass, submitNetlifyForm } from "./netlify-form";
 import { tripBudgets } from "./pricing";
-import { DISCOVERY_CALL_URL, GUIDE_PDF, serviceChoices } from "./site-info";
+import { DISCOVERY_CALL_URL, serviceChoices } from "./site-info";
 
 const tripTypes = [
   "Family vacation",
@@ -36,38 +36,24 @@ export function InquiryForm() {
         {/* The Discovery Call link appears here, after someone submits, and nowhere else on the site. */}
         {DISCOVERY_CALL_URL ? (
           <p className="mx-auto max-w-lg leading-8 font-light text-espresso/80">
-            Choose a time for your complimentary 15-minute Discovery Call, and I&apos;ll come prepared
+            Choose a time for your complimentary 30-minute Discovery Call, and I&apos;ll come prepared
             with your answers in hand.
           </p>
         ) : (
           <p className="mx-auto max-w-lg leading-8 font-light text-espresso/80">
-            I reply within one business day to set up your complimentary 15-minute Discovery Call. While
-            you wait, here is how we&apos;ll work together.
+            I reply within one business day to set up your complimentary 30-minute Discovery Call.
           </p>
         )}
-        <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          {DISCOVERY_CALL_URL && (
-            <a
-              href={DISCOVERY_CALL_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-teal px-8 py-3.5 text-xs font-light tracking-widest text-cream uppercase transition-colors hover:bg-espresso"
-            >
-              Book Your Discovery Call
-            </a>
-          )}
+        {DISCOVERY_CALL_URL && (
           <a
-            href={GUIDE_PDF}
-            download
-            className={
-              DISCOVERY_CALL_URL
-                ? "border border-espresso/30 px-8 py-3.5 text-xs font-light tracking-widest text-espresso uppercase transition-colors hover:border-teal hover:bg-teal hover:text-cream"
-                : "bg-teal px-8 py-3.5 text-xs font-light tracking-widest text-cream uppercase transition-colors hover:bg-espresso"
-            }
+            href={DISCOVERY_CALL_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-8 inline-block bg-teal px-8 py-3.5 text-xs font-light tracking-widest text-cream uppercase transition-colors hover:bg-espresso"
           >
-            Download the Guide
+            Book Your Discovery Call
           </a>
-        </div>
+        )}
       </div>
     );
   }

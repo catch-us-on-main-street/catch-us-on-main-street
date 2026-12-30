@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { prices, usd } from "../app/_components/pricing.ts";
+import { examples, prices, usd } from "../app/_components/pricing.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const appDir = path.join(root, ".next", "server", "app");
@@ -57,7 +57,7 @@ const page = (route) => {
 test("the build has every page", () => {
   const routes = pages.map((p) => p.route).sort();
   for (const r of ["/", "/about", "/faq", "/how-we-work", "/policies", "/services", "/start-here",
-    "/services/the-stay", "/services/the-itinerary", "/services/the-concierge-journey"]) {
+    "/services/the-stay", "/services/the-curated-journey", "/services/the-concierge-journey", "/services/the-gathering"]) {
     assert.ok(routes.includes(r), `missing ${r}`);
   }
 });
@@ -109,9 +109,8 @@ const allowedWe = [
   /how we can work together/gi,
   /catch us on main street/gi,
   /our (first call|discovery call)/gi,
+  /then we talk about where to next/gi,
   /our home base|our (own|three kids|children)|our family's/gi,
-  /my husband, and our three kids/gi,
-  /for us\. it is where/gi,
   /plan our own/gi,
   // FAQ questions, asked in the family's voice.
   /should we start planning/gi,
@@ -131,31 +130,72 @@ test("services: every price on the page comes from pricing.ts", () => {
     assert.ok(text.includes(usd(amount)), `${key} (${usd(amount)}) is not on the Services page`);
   }
   // A dollar figure on the page that pricing.ts doesn't know about means a price was typed by hand.
-  const known = new Set(Object.values(prices).map(usd));
-  const shown = [...text.matchAll(/\$[\d,]+/g)].map((m) => m[0]);
+  const known = new Set([...Object.values(prices), ...Object.values(examples)].map(usd));
+  const shown = [...text.matchAll(/\$\d+(?:,\d{3})*/g)].map((m) => m[0]);
   assert.deepEqual(shown.filter((s) => !known.has(s)), []);
 });
 
 test("services: the page follows her copy", () => {
   const text = visibleText(page("/services"));
   for (const line of [
-    "How We Work Together",
-    "The only question is how much of the work you want me to carry.",
-    "The Concierge Journey",
-    `Signature service · Starting at ${usd(prices.concierge)}`,
+    "Four Ways to Work Together",
+    "The only question is how much you want me to carry.",
     "The Stay",
-    "Complimentary",
-    "Not included:",
-    "The Itinerary",
-    `Add to any Stay · ${usd(prices.itinerary)}`,
-    "Group Trips and Family Reunions",
-    "Custom proposal",
-    "Already booked?",
+    `it costs ${usd(prices.stayComplimentaryFrom)} or more before taxes, fees and flights`,
+    "The Curated Journey",
+    "up to six travelers",
+    `From ${usd(prices.concierge)}`,
+    "Why Theme Parks Are a Concierge Journey",
+    "The Gathering",
+    `${usd(prices.gatheringSetup)} + ${usd(prices.gatheringPerRoom)} per room`,
+    "Which One Fits?",
+    "Already booked your trip?",
+    "Theme parks aren't included.",
     "How Planning Fees Work",
-    "complimentary 15-minute Discovery Call",
+    "complimentary 30-minute Discovery Call",
     "Start Your Trip Inquiry",
   ]) {
     assert.ok(text.includes(line), `missing: ${line}`);
+  }
+});
+
+test("Discovery Call is 30 minutes everywhere", () => {
+  for (const { route, html } of pages) {
+    assert.doesNotMatch(visibleText(html), /\b(15|fifteen)[- ]minute/i, route);
+  }
+});
+
+test("the guide is not posted, linked or offered (Jennifer sends it once a call is booked)", () => {
+  assert.deepEqual(readdirSync(path.join(root, "public")).filter((f) => /\.pdf$/i.test(f)), []);
+  for (const { route, html } of pages) {
+    assert.doesNotMatch(html, /\.pdf|guide-request|(get|download) the guide/i, route);
+  }
+});
+
+test("add-on fees stay off the site", () => {
+  const banned = /\$75\b|\$150\b|\$550\b|per extra room|extra round of changes|short-notice/i;
+  for (const { route, html } of pages) {
+    assert.doesNotMatch(visibleText(html), banned, route);
+  }
+});
+
+test("process: her five steps, in order, wherever the process appears", () => {
+  for (const route of ["/", "/how-we-work", "/start-here"]) {
+    const steps = [...page(route).matchAll(/<h3[^>]*>(Understand|Design|Refine|Secure|Support)<\/h3>/g)].map((m) => m[1]);
+    assert.deepEqual(steps, ["Understand", "Design", "Refine", "Secure", "Support"], route);
+    assert.doesNotMatch(visibleText(page(route)), /Share Your Trip|Thoughtful Planning|Travel With Ease/, route);
+  }
+});
+
+test("about: her note, with Why Main Street", () => {
+  const text = visibleText(page("/about"));
+  assert.ok(text.includes("You're the one who plans everything for everybody."));
+  assert.ok(text.includes("Why Main Street?"));
+});
+
+test("buttons: links to the inquiry page all say Start Your Trip Inquiry", () => {
+  for (const { route, html } of pages) {
+    assert.doesNotMatch(visibleText(html), /Start Planning|Start Your Trip(?! Inquiry)/, route);
   }
 });
 
@@ -178,6 +218,29 @@ test("form: Start Here sends clients to the Travefy form by default", () => {
 test("form: the Discovery Call link is never on a page before someone submits", () => {
   for (const { route, html } of pages) {
     assert.doesNotMatch(html, /Book Your Discovery Call/, route);
+  }
+});
+
+test("sitemap: lists every page except Coming Soon ones", () => {
+  const xml = readFileSync(path.join(appDir, "sitemap.xml.body"), "utf8");
+  const listed = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname).sort();
+  const expected = pages.map((p) => p.route).filter((r) => r !== "/partners").sort();
+  assert.deepEqual(listed, expected, "Add new pages to app/sitemap.ts.");
+  assert.match(readFileSync(path.join(appDir, "robots.txt.body"), "utf8"), /Sitemap: https:\/\/\S+\/sitemap\.xml/);
+});
+
+test("sharing previews: every page has its own title, description, address and an image", () => {
+  for (const { route, html } of pages) {
+    const tag = (key) => decode(html.match(new RegExp(`<meta (?:property|name)="${key}" content="([^"]*)"`))?.[1] ?? "");
+    assert.equal(tag("og:title"), decode(html.match(/<title>([\s\S]*?)<\/title>/)[1]), `${route}: og:title`);
+    assert.ok(tag("description"), `${route}: description`);
+    assert.equal(tag("og:description"), tag("description"), `${route}: og:description`);
+    assert.equal(new URL(tag("og:url")).pathname, route, `${route}: og:url`);
+    assert.match(tag("og:image"), /^https:\/\/\S+opengraph-image/, `${route}: og:image`);
+    assert.ok(tag("og:image:alt"), `${route}: og:image:alt`);
+    assert.equal(tag("twitter:card"), "summary_large_image", `${route}: twitter:card`);
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+    assert.ok(canonical && new URL(canonical).pathname === route, `${route}: canonical ${canonical}`);
   }
 });
 

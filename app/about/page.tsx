@@ -2,18 +2,17 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { PageBanner } from "../_components/page-banner";
-import { PageIntro } from "../_components/page-intro";
 import advisorPortrait from "../../public/advisor-portrait.jpg";
 import cozumelShore from "../../public/cozumel-shore.jpg";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Meet Jennifer: Prosper, TX family travel advisor with 15+ years in corporate consulting.",
+    "Meet Jennifer: Prosper, TX family travel advisor with 15+ years in management consulting.",
 };
 
 const highlights = [
-  { value: "15+", label: "Years in corporate consulting" },
+  { value: "15+", label: "Years in management consulting" },
   { value: "Prosper, TX", label: "Home base" },
   { value: "Family of Five", label: "Traveling together" },
 ];
@@ -37,45 +36,13 @@ export default function AboutPage() {
   return (
     <main className="flex-1 pb-24">
       <PageBanner image={cozumelShore} focus="50% 40%" />
-      {/* Origin story, from "The Name Behind the Brand" in the How We Work Together guide. */}
-      <PageIntro eyebrow="The Name Behind the Brand" title="The Name Came From a Feeling">
-        <div className="grid gap-6 text-left sm:text-center">
-          <p>
-            I am a Disney adult, proudly and unashamedly. So is my husband, and
-            our three kids are growing up as Disney kids. Main Street USA is not
-            just the entrance to a theme park for us. It is where the magic
-            starts.
-          </p>
-          <p>
-            In March 2025 I was laid off. Four days after my last day of work, I
-            was at Disneyland, leaning into faith and everything that matters
-            most. This business came from that season, and from the belief that
-            elevated, intentional family travel is something every family
-            deserves. You can be caught on Main Street USA, or anywhere in the
-            world, doing it up and doing it well, in the middle of life&apos;s
-            highs and lows.
-          </p>
-          <p className="font-display text-xl leading-9 text-espresso italic sm:text-2xl">
-            That is what this is really about: creating the memories our
-            children will carry forever, and helping other families do exactly
-            the same.
-          </p>
-        </div>
-      </PageIntro>
-
-      <section className="mx-auto grid max-w-5xl gap-px border-y border-espresso/10 bg-espresso/10 sm:grid-cols-3">
-        {highlights.map(({ value, label }) => (
-          <div key={label} className="bg-cream px-6 py-10 text-center">
-            <p className="font-display text-3xl text-teal">{value}</p>
-            <p className="mt-3 text-[11px] font-light uppercase tracking-luxe text-espresso/70">
-              {label}
-            </p>
-          </div>
-        ))}
-      </section>
-
-      <section className="mx-auto grid max-w-5xl items-center gap-14 px-6 py-24 md:grid-cols-[1fr_1.2fr]">
-        <div className="reveal relative mx-auto w-full max-w-sm">
+      {/* Jennifer's note, from page 2 of her guide. "Dubrovnik's is on the cover" is left out: it refers to
+          the guide's cover, which isn't on the site. */}
+      <section
+        aria-labelledby="note-heading"
+        className="mx-auto grid max-w-5xl items-center gap-14 px-6 py-20 sm:py-28 md:grid-cols-[1fr_1.2fr]"
+      >
+        <div className="relative mx-auto w-full max-w-sm">
           <div aria-hidden className="absolute inset-0 -translate-x-4 translate-y-4 border border-teal/40" />
           <div className="relative aspect-[4/5] overflow-hidden">
             <Image
@@ -89,24 +56,48 @@ export default function AboutPage() {
             />
           </div>
         </div>
-        <div className="reveal grid gap-5 text-center text-base leading-8 font-light text-espresso/80 sm:text-lg md:text-left">
-          <h2 className="font-display text-4xl tracking-wide text-espresso">
-            Hello, I&apos;m <span className="italic">Jennifer</span>
-          </h2>
-          <span aria-hidden className="mx-auto block h-px w-16 bg-teal md:mx-0" />
+        <div className="grid gap-5 text-center text-base leading-8 font-light text-espresso/80 sm:text-lg md:text-left">
+          <p className="text-[11px] font-light tracking-airy text-teal uppercase sm:text-xs">A Note from Jennifer</p>
+          <h1 id="note-heading" className="font-display text-4xl leading-[1.15] tracking-wide text-balance text-espresso sm:text-5xl">
+            You&apos;re the one who plans everything for everybody.
+          </h1>
+          <span aria-hidden className="mx-auto my-3 block h-px w-16 bg-teal md:mx-0" />
           <p>
-            After more than 15 years in corporate consulting, I brought the same
-            attention to detail, organization, and client care to the work I love
-            most: designing travel that families remember.
+            I&apos;m Jennifer Covington: wife, mom of three, and the travel advisor behind Catch Us on Main
+            Street Travel Co. I plan trips for people who gather: the family of five on spring break, three
+            generations on one ship, milestone birthdays, anniversaries, and the reunion everyone talks about.
           </p>
           <p>
-            From our home base in Prosper, Texas, my family of five has learned
-            firsthand what makes a trip work for everyone, and what can make it
-            hard. I plan every journey the way I plan our own: with care for each
-            traveler&apos;s needs, room to breathe, and the details handled before
-            you ever pack a bag.
+            <span className="font-normal text-espresso">Why Main Street?</span> Every great city has one, and
+            so do some of the happiest, most magical places. It&apos;s where people gather, celebrate, and
+            stay a while. Yours could be anywhere.
+          </p>
+          <p>
+            Before travel, I spent 15+ years in management consulting. It taught me to ask the right
+            questions, sweat the details, and stay steady when plans change.
+          </p>
+          <p>
+            I&apos;ve navigated travel with medical needs and food allergies myself, so I know what it takes
+            for every person in your group to feel looked after.
+          </p>
+          <p className="font-display text-2xl leading-9 text-teal">You enjoy the trip. I carry the details.</p>
+          <p className="text-base leading-7">
+            <span className="font-normal text-espresso">Jennifer Covington</span>
+            <br />
+            Owner and Travel Advisor
           </p>
         </div>
+      </section>
+
+      <section className="mx-auto mb-24 grid max-w-5xl gap-px border-y border-espresso/10 bg-espresso/10 sm:grid-cols-3">
+        {highlights.map(({ value, label }) => (
+          <div key={label} className="bg-cream px-6 py-10 text-center">
+            <p className="font-display text-3xl text-teal">{value}</p>
+            <p className="mt-3 text-[11px] font-light uppercase tracking-luxe text-espresso/70">
+              {label}
+            </p>
+          </div>
+        ))}
       </section>
 
       <section className="mx-auto max-w-6xl px-6">

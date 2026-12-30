@@ -18,7 +18,7 @@ Clients use her Travefy form today, and the site keeps sending them there until 
 | --- | --- | --- |
 | Switch between Travefy and the on-site form | `INQUIRY_FORM_MODE` in `app/_components/site-info.ts` | **Travefy** (default) |
 | Preview the on-site form without changing code | Netlify env var `NEXT_PUBLIC_INQUIRY_FORM_MODE=onsite`, Deploy Previews context only | Not set |
-| On-site form, matched to the Dec 16 services | `app/_components/inquiry-form.tsx` | Built, hidden |
+| On-site form, matched to the January 4, 2027 services | `app/_components/inquiry-form.tsx` | Built, hidden |
 | Netlify Forms registration | `public/__forms.html` (`trip-inquiry`) | Registered on every deploy |
 | Discovery Call link, shown only after submitting | `DISCOVERY_CALL_URL` in `site-info.ts` | Empty until she sends it |
 | Live link check | `npm run check:form -- <other links>` | Ready |
@@ -54,10 +54,11 @@ Same domain setup as B, and clients use the on-site form.
 4. Where else does the form link appear? (Signature, Instagram, the guide PDF, old emails.)
 5. Her Discovery Call booking link, for the thank-you screen.
 6. The fee question on her Travefy form still shows the old tiers. These are the choices to replace them with (the same list the on-site form uses):
-   - The Concierge Journey
    - The Stay
-   - The Stay plus The Itinerary
-   - A group trip or family reunion
+   - The Curated Journey
+   - The Concierge Journey
+   - The Gathering
+   - The Itinerary, for a trip I booked
    - Not sure yet
 
 ## Questions for Travefy
